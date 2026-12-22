@@ -174,6 +174,9 @@ DEVICE=cuda
 
 ### استخدام Rasa للحوار المتقدم
 ```bash
+# Rasa غير مضمّن في requirements.txt: يحتاج بيئة منفصلة (Python 3.10 أو أقدم)
+pip install rasa
+
 # تشغيل Rasa
 rasa run --enable-api
 
@@ -189,8 +192,7 @@ RASA_SERVER_URL=http://localhost:5005
 ### المشكلة: "Models not loaded"
 ```bash
 # الحل: تثبيت المكتبات مجدداً
-pip install --upgrade torch torchvision torchaudio
-pip install faster-whisper bark-huggingface
+pip install -r requirements.txt
 ```
 
 ### المشكلة: "CUDA out of memory"
