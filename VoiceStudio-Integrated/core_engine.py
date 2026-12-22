@@ -102,6 +102,7 @@ class VoiceStudioEngine:
 
             # Bark - TTS حقيقي سريع
             from bark import SAMPLE_RATE as bark_sr, generate_audio, preload_models
+            self._allow_bark_checkpoints()
             preload_models()
             self.bark_sr = bark_sr
             self.bark_generate = generate_audio
@@ -115,6 +116,20 @@ class VoiceStudioEngine:
         except ImportError as e:
             print(f"⚠️ Warning: {e}")
             self.models_loaded = False
+
+    @staticmethod
+    def _allow_bark_checkpoints():
+        """
+        السماح بأنواع numpy الموجودة في ملفات Bark
+        Bark's checkpoints hold numpy scalars, which torch >= 2.6 refuses to load
+        by default. Allow only those types and keep torch's safe loader on.
+        """
+        import torch
+        torch.serialization.add_safe_globals([
+            np.core.multiarray.scalar,
+            np.dtype,
+            type(np.dtype(np.float64)),
+        ])
 
     async def transcribe(self, audio_data: np.ndarray, lang: Language = Language.ARABIC) -> VoiceResponse:
         """

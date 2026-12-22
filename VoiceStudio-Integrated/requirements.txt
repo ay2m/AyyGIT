@@ -13,33 +13,29 @@ numpy==1.24.3
 scipy==1.11.4
 
 # Speech Recognition
-faster-whisper==0.10.0
-openai-whisper==20231117
+faster-whisper==1.2.1
 
 # Text-to-Speech
-bark-huggingface==0.0.6
+bark==0.1.5
 TTS==0.22.0
 
 # AI & NLP
 transformers==4.35.2
 torch==2.13.0
-torchaudio==2.1.1
+torchaudio==2.11.1
 
 # Optimization
 onnxruntime==1.17.0
 onnx==1.22.0
 
 # Edge Deployment
-tensorflow==2.15.0
 flatbuffers==23.5.26
-
-# Dialogue Management (Optional)
-rasa==3.6.0
 
 # Utilities
 pydantic==2.5.0
 python-dotenv==1.0.0
 aiofiles==23.2.1
+requests==2.34.2
 
 # Development
 pytest==7.4.3
