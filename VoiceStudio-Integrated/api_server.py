@@ -4,7 +4,7 @@ API الواجهة البرمجية
 """
 
 from fastapi import FastAPI, File, UploadFile, HTTPException, WebSocket, Query
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 import numpy as np
 import io
@@ -49,6 +49,31 @@ for directory in [AUDIO_DIR, BACKUP_DIR]:
     directory.mkdir(parents=True, exist_ok=True)
 
 
+def parse_language(value: str) -> Language:
+    """
+    تحويل رمز اللغة (ar/en/fr/es) أو اسمها إلى Language، والعربية هي الافتراضية
+    Turn a language code or name into a Language. Anything unsupported means Arabic.
+    """
+    for language in Language:
+        if value.lower() in (language.value, language.name.lower()):
+            return language
+    return Language.ARABIC
+
+
+def wav_response(audio: np.ndarray, filename: str, headers: Optional[dict] = None) -> Response:
+    """
+    إرسال صوت من الذاكرة كملف WAV
+    Send in-memory audio as a WAV file
+    """
+    buffer = io.BytesIO()
+    sf.write(buffer, audio, engine.bark_sr, format='WAV')
+    return Response(
+        content=buffer.getvalue(),
+        media_type="audio/wav",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"', **(headers or {})}
+    )
+
+
 @app.get("/health")
 async def health_check():
     """فحص صحة الخادم - Health check"""
@@ -86,7 +111,7 @@ async def transcribe_audio(file: UploadFile = File(...), language: str = "ar"):
                 audio_data
             )
 
-        lang = Language[language.upper()] if language.upper() in Language.__members__ else Language.ARABIC
+        lang = parse_language(language)
         result = await engine.transcribe(audio_data, lang)
 
         return {
@@ -106,19 +131,10 @@ async def synthesize_speech(text: str, language: str = "ar"):
     Convert text to natural speech
     """
     try:
-        lang = Language[language.upper()] if language.upper() in Language.__members__ else Language.ARABIC
+        lang = parse_language(language)
         result = await engine.synthesize(text, lang)
 
-        # حفظ الصوت في ذاكرة
-        audio_bytes = io.BytesIO()
-        sf.write(audio_bytes, result.audio_output, engine.bark_sr, format='WAV')
-        audio_bytes.seek(0)
-
-        return FileResponse(
-            audio_bytes,
-            media_type="audio/wav",
-            filename="output.wav"
-        )
+        return wav_response(result.audio_output, "output.wav")
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -144,7 +160,7 @@ async def synthesize_with_voice(
             raise HTTPException(status_code=404, detail=f"النموذج الصوتي {voice_id} غير موجود - Voice model not found")
 
         # اختيار اللغة
-        lang = Language[language.upper()] if language.upper() in Language.__members__ else Language.ARABIC
+        lang = parse_language(language)
 
         # التحقق من تطابق اللغة (اختياري)
         if voice.language != lang:
@@ -170,15 +186,9 @@ async def synthesize_with_voice(
         # حفظ سجل التخليق
         db.save_synthesis_history(voice_id, text, lang.value, result.duration)
 
-        # حفظ الصوت في ذاكرة
-        audio_bytes = io.BytesIO()
-        sf.write(audio_bytes, result.audio_output, engine.bark_sr, format='WAV')
-        audio_bytes.seek(0)
-
-        return FileResponse(
-            audio_bytes,
-            media_type="audio/wav",
-            filename=f"synthesis_{voice_id[:8]}.wav",
+        return wav_response(
+            result.audio_output,
+            f"synthesis_{voice_id[:8]}.wav",
             headers={
                 "X-Voice-ID": voice_id,
                 "X-Voice-Quality": str(voice.quality_score),
@@ -217,7 +227,7 @@ async def synthesis_preview(
         # Estimate duration: ~150 words per minute in speech
         estimated_duration = (len(text.split()) / 150) * 60
 
-        lang = Language[language.upper()] if language.upper() in Language.__members__ else Language.ARABIC
+        lang = parse_language(language)
 
         return {
             "voice_id": voice_id,
@@ -258,7 +268,7 @@ async def full_conversation(file: UploadFile = File(...), language: str = "ar"):
                 audio_data
             )
 
-        result = await engine.process_conversation(audio_data)
+        result = await engine.process_conversation(audio_data, parse_language(language))
 
         # تحويل الصوت إلى bytes
         audio_bytes = io.BytesIO()
@@ -366,7 +376,7 @@ async def create_voice_model(
             )
 
         # اختيار اللغة
-        lang = Language[language.upper()] if language.upper() in Language.__members__ else Language.ARABIC
+        lang = parse_language(language)
 
         # إنشاء نموذج الصوت
         voice_model = await engine.create_voice_model(
@@ -574,7 +584,7 @@ async def merge_voice_models(
             audio_data_dict[voice_id] = audio_data
 
         # اختيار اللغة
-        lang = Language[language.upper()] if language.upper() in Language.__members__ else Language.ARABIC
+        lang = parse_language(language)
 
         # دمج الأصوات
         merged_model = await engine.merge_voice_models(
