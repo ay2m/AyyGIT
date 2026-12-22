@@ -20,7 +20,7 @@ bark==0.1.5
 TTS==0.22.0
 
 # AI & NLP
-transformers==4.35.2
+transformers==5.25.0
 torch==2.13.0
 torchaudio==2.11.1
 
