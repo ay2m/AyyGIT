@@ -707,6 +707,11 @@ async def backup_database(backup_name: str = Query(None)):
         if not backup_name:
             backup_name = f"backup_{datetime.utcnow().isoformat().replace(':', '-')}"
 
+        # اسم بسيط فقط: أي مسار قد يكتب خارج المجلد أو فوق قاعدة البيانات نفسها
+        # A plain name only: a path could write outside the folder or over the live database
+        if Path(backup_name).name != backup_name:
+            raise HTTPException(status_code=400, detail="اسم النسخة الاحتياطية غير صالح - Invalid backup name")
+
         backup_path = BACKUP_DIR / f"{backup_name}.db"
         success = db.export_backup(str(backup_path))
 
@@ -720,6 +725,8 @@ async def backup_database(backup_name: str = Query(None)):
             }
         else:
             raise HTTPException(status_code=500, detail="فشل في إنشاء النسخة الاحتياطية - Backup creation failed")
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 

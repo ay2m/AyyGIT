@@ -183,6 +183,7 @@ verify_database()           # Check integrity (PRAGMA integrity_check)
 
 **POST /database/backup**
 - Creates timestamped backup in ./voices/backups/
+- Optional `backup_name`: a plain name, without folders
 - Returns backup metadata
 
 **GET /database/verify**
