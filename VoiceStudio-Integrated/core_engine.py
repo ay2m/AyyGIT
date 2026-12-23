@@ -23,6 +23,16 @@ class Language(str, Enum):
     SPANISH = "es"
 
 
+# صوت Bark لكل لغة. لا يوجد صوت عربي في Bark، لذلك يختار الصوت بنفسه
+# Bark's voice for each language. It has no Arabic voice, so None lets it choose.
+BARK_VOICES = {
+    Language.ARABIC: None,
+    Language.ENGLISH: "v2/en_speaker_6",
+    Language.FRENCH: "v2/fr_speaker_1",
+    Language.SPANISH: "v2/es_speaker_0",
+}
+
+
 @dataclass
 class AudioConfig:
     sample_rate: int = 16000
@@ -141,15 +151,19 @@ class VoiceStudioEngine:
 
         try:
             # معالجة الصوت
-            segments, info = self.whisper.transcribe(
+            segments, _ = self.whisper.transcribe(
                 audio_data,
                 language=lang.value,
                 condition_on_previous_text=False,
                 without_timestamps=False
             )
 
-            text = " ".join([seg.text for seg in segments])
-            confidence = info.get("language_probability", 0.95)
+            segments = list(segments)
+            text = " ".join(seg.text.strip() for seg in segments)
+            # متوسط ثقة Whisper في الكلام الذي سمعه
+            # How sure Whisper was, averaged over the segments. Its language_probability
+            # is no use here: it is always 1 when the caller picks the language.
+            confidence = float(np.exp(np.mean([seg.avg_logprob for seg in segments]))) if segments else 0.0
 
             return VoiceResponse(
                 text=text,
@@ -170,15 +184,9 @@ class VoiceStudioEngine:
             raise RuntimeError("Models not loaded")
 
         try:
-            # Bark prompt engineering للتحكم بالنبرة
-            language_prompt = {
-                Language.ARABIC: "[SPEAKER] [LAUGH]",
-                Language.ENGLISH: "[SPEAKER] [CLEAR]",
-            }.get(language, "[SPEAKER]")
-
             audio_array = self.bark_generate(
                 text,
-                history_prompt=language_prompt,
+                history_prompt=BARK_VOICES[language],
                 text_temp=0.7,
                 waveform_temp=0.8
             )
@@ -214,26 +222,22 @@ class VoiceStudioEngine:
             # استخراج خصائص الصوت للتأثير على التخليق
             # Extract voice characteristics for synthesis control
             pitch_factor = voice_features.pitch_mean / 200.0  # Normalize pitch
-            energy_factor = voice_features.energy * 0.5  # Scale energy
-            spectral_brightness = voice_features.spectral_centroid / 4000.0  # 0-1 range
+            # طاقة الصوت المسجّل تصل إلى المئات، وBark لا يُخرج إلا ضجيجاً عند حرارة عالية
+            # A recorded voice's energy is in the hundreds, and Bark only makes noise at the
+            # temperature that would give, so keep both values within 0-1.
+            energy = float(np.clip(voice_features.energy, 0.0, 1.0))
+            energy_factor = energy * 0.5  # Scale energy
+            spectral_brightness = float(np.clip(voice_features.spectral_centroid / 4000.0, 0.0, 1.0))
 
             # ضبط معاملات Bark بناءً على خصائص الصوت
             # Adjust Bark parameters based on voice features
             text_temp = 0.6 + (spectral_brightness * 0.2)  # Range: 0.6-0.8
             waveform_temp = 0.7 + (energy_factor * 0.2)  # Range: 0.7-0.9
 
-            # اختيار prompt اللغة
-            language_prompt = {
-                Language.ARABIC: "[SPEAKER] [LAUGH]",
-                Language.ENGLISH: "[SPEAKER] [CLEAR]",
-                Language.FRENCH: "[SPEAKER]",
-                Language.SPANISH: "[SPEAKER]",
-            }.get(language, "[SPEAKER]")
-
             # توليد الصوت
             audio_array = self.bark_generate(
                 text,
-                history_prompt=language_prompt,
+                history_prompt=BARK_VOICES[language],
                 text_temp=text_temp,
                 waveform_temp=waveform_temp
             )
@@ -249,7 +253,7 @@ class VoiceStudioEngine:
 
             return VoiceResponse(
                 text=text,
-                confidence=0.95 + (voice_features.energy * 0.04),
+                confidence=0.95 + (energy * 0.04),
                 language=language,
                 duration=len(audio_array) / self.bark_sr,
                 audio_output=audio_array
@@ -257,13 +261,14 @@ class VoiceStudioEngine:
         except Exception as e:
             raise RuntimeError(f"Voice-based synthesis error: {e}")
 
-    async def process_conversation(self, audio_input: np.ndarray) -> Dict[str, Any]:
+    async def process_conversation(self, audio_input: np.ndarray,
+                                   language: Language = Language.ARABIC) -> Dict[str, Any]:
         """
         معالجة محادثة كاملة: استماع → فهم → رد
         Full conversation: listen → understand → respond
         """
         # 1. استماع وتحويل
-        user_text = await self.transcribe(audio_input)
+        user_text = await self.transcribe(audio_input, language)
 
         # 2. معالجة اللغة الطبيعية (يمكن ربطها مع Rasa)
         intent = self._extract_intent(user_text.text)
@@ -271,8 +276,8 @@ class VoiceStudioEngine:
         # 3. توليد الرد
         response_text = self._generate_response(intent, user_text.text)
 
-        # 4. تحويل الرد إلى صوت
-        audio_response = await self.synthesize(response_text, user_text.language)
+        # 4. تحويل الرد إلى صوت (كل الردود مكتوبة بالعربية - every reply is written in Arabic)
+        audio_response = await self.synthesize(response_text, Language.ARABIC)
 
         return {
             "user_input": user_text.text,
