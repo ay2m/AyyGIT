@@ -13,9 +13,10 @@ PYTHON_FLOORS = {
     "filelock": "4.2.1",
     "gradio": "6.15.1",
     "hydra-core": "1.3.8",
-    "mako": "1.3.12",
+    "mako": "1.4.2",
     "mcp": "1.28.1",
     "msgpack": "1.2.3",
+    "multidict": "6.9.1",
     "nltk": "3.10.0",
     "pillow": "12.3.0",
     "pydantic-settings": "2.14.2",
@@ -29,7 +30,7 @@ PYTHON_FLOORS = {
     "urllib3": "2.8.0",
     "yt-dlp": "2026.7.4",
 }
-CARGO_FLOORS = {"quinn-proto": "0.11.15"}
+CARGO_FLOORS = {"cookie": "0.18.3", "quinn-proto": "0.11.15", "rustls": "0.23.46"}
 
 
 def _resolved_versions(packages, names):
