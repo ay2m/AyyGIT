@@ -301,8 +301,9 @@ constraint-dependencies = [
 ]
 # argostranslate (latest 1.11.0) pins stanza==1.10.1, which unpickles model
 # files unsafely (RCE). Force the fixed release until upstream moves the pin.
+# Stay below 1.15: it requires orjson, which has unpatched memory-safety bugs.
 override-dependencies = [
-    "stanza>=1.12.2",
+    "stanza>=1.12.2,<1.15",
 ]
 
 [tool.hatch.metadata]
