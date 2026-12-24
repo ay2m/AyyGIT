@@ -9,6 +9,9 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
       - DEVICE=cuda  # تغيير إلى cuda للـ GPU
+      # من ملف .env - From the .env file
+      - VOICESTUDIO_API_KEY=${VOICESTUDIO_API_KEY:?Set VOICESTUDIO_API_KEY in .env}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:5173}
     volumes:
       - ./logs:/app/logs
       - ./models:/app/models

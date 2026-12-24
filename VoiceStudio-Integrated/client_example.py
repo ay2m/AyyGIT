@@ -8,15 +8,31 @@ import soundfile as sf
 import asyncio
 import websockets
 import json
+import os
 from pathlib import Path
+from typing import Optional
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 class VoiceStudioClient:
     """عميل VoiceStudio - VoiceStudio Client"""
 
-    def __init__(self, server_url: str = "http://localhost:8000"):
+    def __init__(self, server_url: str = "http://localhost:8000", api_key: Optional[str] = None):
         self.server_url = server_url
         self.ws_url = server_url.replace("http", "ws")
+        # المفتاح نفسه الموجود في ملف .env - The same key as in the .env file
+        self.headers = {"X-API-Key": api_key or os.environ.get("VOICESTUDIO_API_KEY", "")}
+
+    def _request(self, method: str, path: str, **options) -> requests.Response:
+        """
+        إرسال طلب مع المفتاح
+        Send a request with the key
+        """
+        response = requests.request(method, f"{self.server_url}{path}", headers=self.headers, **options)
+        response.raise_for_status()
+        return response
 
     def transcribe_file(self, audio_path: str, language: str = "ar") -> dict:
         """
@@ -25,8 +41,8 @@ class VoiceStudioClient:
         """
         with open(audio_path, "rb") as f:
             files = {"file": f}
-            response = requests.post(
-                f"{self.server_url}/transcribe",
+            response = self._request(
+                "POST", "/transcribe",
                 files=files,
                 params={"language": language}
             )
@@ -37,8 +53,8 @@ class VoiceStudioClient:
         تحويل النص إلى صوت
         Convert text to speech
         """
-        response = requests.post(
-            f"{self.server_url}/synthesize",
+        response = self._request(
+            "POST", "/synthesize",
             params={"text": text, "language": language}
         )
 
@@ -55,8 +71,8 @@ class VoiceStudioClient:
         """
         with open(audio_path, "rb") as f:
             files = {"file": f}
-            response = requests.post(
-                f"{self.server_url}/conversation",
+            response = self._request(
+                "POST", "/conversation",
                 files=files,
                 params={"language": language}
             )
@@ -64,7 +80,7 @@ class VoiceStudioClient:
 
     def get_supported_languages(self) -> dict:
         """الحصول على اللغات المدعومة - Get supported languages"""
-        response = requests.get(f"{self.server_url}/languages")
+        response = self._request("GET", "/languages")
         return response.json()
 
     async def websocket_conversation(self, audio_data):
@@ -73,7 +89,7 @@ class VoiceStudioClient:
         Real-time WebSocket conversation
         """
         uri = f"{self.ws_url}/ws/conversation"
-        async with websockets.connect(uri) as websocket:
+        async with websockets.connect(uri, additional_headers=self.headers) as websocket:
             # إرسال الصوت
             await websocket.send(audio_data.tobytes())
 

@@ -1,0 +1,5 @@
+# المفتاح والتسجيلات الصوتية - The key and the voice recordings
+.env
+voices/
+
+__pycache__/

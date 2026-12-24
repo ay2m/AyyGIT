@@ -16,9 +16,13 @@ import pytest
 import soundfile as sf
 import uvicorn
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+APP = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(APP))
 
 BARK_RATE = 24000
+API_KEY = "the-test-key"
+WITH_KEY = {"X-API-Key": API_KEY}
+ALLOWED_SITE = "https://app.example"
 
 
 def tone(rate: int, pitch: int = 220) -> np.ndarray:
@@ -102,6 +106,8 @@ def running_server(tmp_path_factory):
 
     with pytest.MonkeyPatch.context() as patch:
         patch.chdir(tmp_path_factory.mktemp("server"))  # the API stores its data in ./voices
+        patch.setenv("VOICESTUDIO_API_KEY", API_KEY)
+        patch.setenv("CORS_ORIGINS", ALLOWED_SITE)
         patch.setattr(core_engine.VoiceStudioEngine, "_init_models", init_models)
 
         thread = threading.Thread(target=serve, daemon=True)

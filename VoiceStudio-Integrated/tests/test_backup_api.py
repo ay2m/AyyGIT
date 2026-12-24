@@ -9,13 +9,15 @@ from pathlib import Path
 
 import pytest
 import requests
+from conftest import WITH_KEY
 
 BACKUPS = Path("voices/backups")  # the tests run in the server's working folder
 
 
 def back_up(api, name=None):
     return requests.post(
-        f"http://{api.address}/database/backup", params={"backup_name": name}, timeout=10
+        f"http://{api.address}/database/backup",
+        params={"backup_name": name}, headers=WITH_KEY, timeout=10,
     )
 
 
@@ -59,7 +61,7 @@ def test_a_backup_cannot_be_aimed_at_the_live_database(api):
     response = back_up(api, "../voicestudio")
 
     assert response.status_code == 400
-    check = requests.get(f"http://{api.address}/database/verify", timeout=10)
+    check = requests.get(f"http://{api.address}/database/verify", headers=WITH_KEY, timeout=10)
     assert check.json()["status"] == "valid"
 
 

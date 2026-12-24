@@ -3,9 +3,12 @@ VoiceStudio REST API
 API الواجهة البرمجية
 """
 
-from fastapi import FastAPI, File, UploadFile, HTTPException, WebSocket, Query
+from fastapi import Depends, FastAPI, File, UploadFile, HTTPException, WebSocket, WebSocketException, Query, status
+from fastapi.requests import HTTPConnection
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import APIKeyHeader
+from dotenv import load_dotenv
 import numpy as np
 import io
 import soundfile as sf
@@ -15,21 +18,55 @@ import asyncio
 import json
 import os
 from pathlib import Path
+import secrets
 import shutil
 from datetime import datetime
 from typing import List, Optional
 
+load_dotenv()
+
+# لا يعمل الخادم بدون مفتاح - The server does not run without a key
+API_KEY = os.environ.get("VOICESTUDIO_API_KEY", "").strip()
+if not API_KEY:
+    raise RuntimeError(
+        "VOICESTUDIO_API_KEY is not set. Copy .env.example to .env and set it there. To create a key, run: "
+        "python -c 'import secrets; print(secrets.token_urlsafe(32))'"
+    )
+
+
+class RequireApiKey(APIKeyHeader):
+    """
+    كل طلب يحتاج المفتاح في ترويسة X-API-Key، ما عدا فحص الصحة
+    Every request needs the key in its X-API-Key header, except the health check
+    """
+
+    async def __call__(self, connection: HTTPConnection) -> None:
+        # scope وليس url: يُبنى الـ url من ترويسة Host التي يتحكم بها المُرسِل
+        # The scope, not the url: the url is built from the Host header, which the caller controls
+        if connection.scope["path"] == "/health":
+            return
+        sent = connection.headers.get(self.model.name, "")
+        if secrets.compare_digest(sent.encode(), API_KEY.encode()):
+            return
+        if connection.scope["type"] == "websocket":
+            raise WebSocketException(code=status.WS_1008_POLICY_VIOLATION)
+        raise HTTPException(status_code=401, detail="مفتاح API مفقود أو غير صحيح - Missing or wrong API key")
+
+
 app = FastAPI(
     title="VoiceStudio API",
     description="محرك صوتي ذكي متقدم - Advanced AI Voice Engine",
-    version="1.0.0"
+    version="1.0.0",
+    dependencies=[Depends(RequireApiKey(name="X-API-Key"))]
 )
 
-# CORS للتطبيقات الخارجية
+# المواقع المسموح لها بالاتصال من المتصفح، والافتراضي هو واجهة الويب المرفقة
+# Websites whose pages may call the API from a browser. The default is the bundled web app.
+ALLOWED_ORIGINS = os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=[origin.strip() for origin in ALLOWED_ORIGINS],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -495,13 +532,15 @@ async def download_voice_audio(voice_id: str):
     Download the audio file for a specific voice model
     """
     try:
-        audio_path = AUDIO_DIR / f"{voice_id}.wav"
+        # المسار من قاعدة البيانات، وليس من العنوان الذي أرسله المستخدم
+        # The path comes from the database, never from the address that was requested
+        audio_path = db.get_voice_audio_path(voice_id)
 
-        if not audio_path.exists():
+        if not audio_path or not Path(audio_path).exists():
             raise HTTPException(status_code=404, detail="ملف الصوت غير موجود - Audio file not found")
 
         return FileResponse(
-            str(audio_path),
+            audio_path,
             media_type="audio/wav",
             filename=f"voice_{voice_id}.wav"
         )
