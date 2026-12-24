@@ -10,7 +10,7 @@ authors = ["Debpalash"]
 license = "AGPL-3.0-only"
 repository = ""
 edition = "2021"
-rust-version = "1.77.2"
+rust-version = "1.89"
 
 [lib]
 name = "app_lib"
@@ -76,7 +76,7 @@ objc2 = "0.6"
 objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "libc", "NSRunningApplication", "NSWorkspace"] }
 
 [target.'cfg(windows)'.dependencies]
-zip = { version = "2", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 # WebView2 PermissionRequested handler: auto-grant media-capture for the
 # app's own origin so getUserMedia() works in the dictation widget (#323).
 # Versions match what wry already locks — no new native code is pulled in.
