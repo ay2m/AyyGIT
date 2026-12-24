@@ -288,7 +288,10 @@ pub fn install_ffmpeg_standalone(dest: &Path, region: &str) -> io::Result<()> {
         for i in 0..archive.len() {
             let mut file = archive.by_index(i)
                 .map_err(|e| io::Error::new(io::ErrorKind::Other, format!("zip entry: {}", e)))?;
-            let name = file.name().to_string();
+            let name = file
+                .name()
+                .map_err(|e| io::Error::new(io::ErrorKind::Other, format!("zip name: {}", e)))?
+                .into_owned();
             let basename = name.rsplit('/').next().unwrap_or(&name);
             if basename == "ffmpeg.exe" || basename == "ffprobe.exe" {
                 let out_path = dest.join(basename);
