@@ -2,16 +2,58 @@ import Foundation
 import Observation
 import Security
 
-/// Connection settings and the voice list shared by every screen.
+/// Connection settings, shared audio playback, cache, and cross-tab state.
 @MainActor @Observable
 final class AppModel {
-    var address = UserDefaults.standard.string(forKey: "address") ?? ""
+    var address = UserDefaults.standard.string(forKey: Keys.address) ?? ""
     var pin = Keychain.read() ?? ""
     private(set) var client: APIClient?
     private(set) var voices: [Voice] = []
     private(set) var isConnecting = false
     var errorMessage: String?
+
+    /// Shared audio player coordinated across all tabs.
+    let player = Player()
+
+    /// Active tab, synced to UserDefaults.
+    var selectedTab: AppTab = AppTab(rawValue: UserDefaults.standard.string(forKey: Keys.tab) ?? "") ?? .voices {
+        didSet { UserDefaults.standard.set(selectedTab.rawValue, forKey: Keys.tab) }
+    }
+
+    /// Speak composer state shared so Voices, History, and Dictate can hand off into Speak.
+    var draftText = ""
+    var draftVoiceID: String? = UserDefaults.standard.string(forKey: Keys.speakVoiceID) {
+        didSet { UserDefaults.standard.set(draftVoiceID, forKey: Keys.speakVoiceID) }
+    }
+    var draftLanguage: SpeechLanguage = SpeechLanguage(rawValue: UserDefaults.standard.string(forKey: Keys.speakLanguage) ?? "") ?? .auto {
+        didSet { UserDefaults.standard.set(draftLanguage.rawValue, forKey: Keys.speakLanguage) }
+    }
+    var draftSpeed: Double = {
+        let saved = UserDefaults.standard.double(forKey: Keys.speakSpeed)
+        return (0.5...2.0).contains(saved) ? saved : 1.0
+    }() {
+        didSet { UserDefaults.standard.set(draftSpeed, forKey: Keys.speakSpeed) }
+    }
+
+    /// Incremented whenever a new take is generated so History refreshes automatically.
+    private(set) var historyRefreshToken = 0
+
+    /// Recently used server addresses for one-tap reconnecting.
+    private(set) var recentAddresses: [String] = UserDefaults.standard.stringArray(forKey: Keys.recentAddresses) ?? []
+
+    /// Locally kept dictation transcripts so recording again doesn't lose previous text.
+    private(set) var dictations: [DictationEntry] = AppModel.loadDictations()
+
     private var didAutoConnect = false
+    private var audioCache: [String: Data] = [:]
+    private var audioCacheOrder: [String] = []
+    private let maxCachedClips = 25
+
+    var connectedHost: String? {
+        guard let url = client?.baseURL, let host = url.host else { return nil }
+        if let port = url.port { return "\(host):\(port)" }
+        return host
+    }
 
     /// Connects with the saved settings once per launch, so Disconnect stays disconnected.
     func autoConnect() async {
@@ -25,12 +67,20 @@ final class AppModel {
         isConnecting = true
         defer { isConnecting = false }
         do {
+            if let parsed = APIClient.parseShareLink(address) {
+                if let parsedPin = parsed.pin, pin.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    pin = parsedPin
+                }
+            }
             let candidate = try APIClient(address: address, pin: pin)
             voices = try await candidate.voices()
             client = candidate
             errorMessage = nil
-            UserDefaults.standard.set(address, forKey: "address")
+            let cleanAddress = candidate.baseURL.absoluteString
+            address = cleanAddress
+            UserDefaults.standard.set(cleanAddress, forKey: Keys.address)
             Keychain.write(pin)
+            rememberAddress(cleanAddress)
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -47,9 +97,117 @@ final class AppModel {
     }
 
     func disconnect() {
+        player.stop()
+        clearAudioCache()
         client = nil
         voices = []
         errorMessage = nil
+    }
+
+    /// Pre-fills the Speak tab and switches straight to it.
+    func speak(text: String? = nil, voiceID: String? = nil) {
+        if let text { draftText = text }
+        if let voiceID { draftVoiceID = voiceID }
+        selectedTab = .speak
+    }
+
+    func noteTakeGenerated() {
+        historyRefreshToken += 1
+    }
+
+    // MARK: - Audio Cache
+
+    func cachedAudio(forKey key: String) -> Data? {
+        guard let data = audioCache[key] else { return nil }
+        if let index = audioCacheOrder.firstIndex(of: key) {
+            audioCacheOrder.remove(at: index)
+            audioCacheOrder.append(key)
+        }
+        return data
+    }
+
+    func storeAudio(_ data: Data, forKey key: String) {
+        audioCache[key] = data
+        if let index = audioCacheOrder.firstIndex(of: key) {
+            audioCacheOrder.remove(at: index)
+        }
+        audioCacheOrder.append(key)
+        while audioCacheOrder.count > maxCachedClips {
+            let oldest = audioCacheOrder.removeFirst()
+            audioCache.removeValue(forKey: oldest)
+        }
+    }
+
+    func removeCachedAudio(forKey key: String) {
+        audioCache.removeValue(forKey: key)
+        audioCacheOrder.removeAll { $0 == key }
+    }
+
+    func clearAudioCache() {
+        audioCache.removeAll()
+        audioCacheOrder.removeAll()
+    }
+
+    // MARK: - Recent Servers
+
+    func removeRecentAddress(_ value: String) {
+        recentAddresses.removeAll { $0 == value }
+        UserDefaults.standard.set(recentAddresses, forKey: Keys.recentAddresses)
+    }
+
+    private func rememberAddress(_ value: String) {
+        recentAddresses.removeAll { $0 == value }
+        recentAddresses.insert(value, at: 0)
+        if recentAddresses.count > 5 {
+            recentAddresses = Array(recentAddresses.prefix(5))
+        }
+        UserDefaults.standard.set(recentAddresses, forKey: Keys.recentAddresses)
+    }
+
+    // MARK: - Local Dictation History
+
+    func recordDictation(_ text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        if dictations.first?.text == trimmed { return }
+        dictations.insert(DictationEntry(text: trimmed), at: 0)
+        if dictations.count > 20 {
+            dictations = Array(dictations.prefix(20))
+        }
+        persistDictations()
+    }
+
+    func deleteDictation(id: UUID) {
+        dictations.removeAll { $0.id == id }
+        persistDictations()
+    }
+
+    func clearDictations() {
+        dictations.removeAll()
+        persistDictations()
+    }
+
+    private func persistDictations() {
+        if let encoded = try? JSONEncoder().encode(dictations) {
+            UserDefaults.standard.set(encoded, forKey: Keys.dictations)
+        }
+    }
+
+    private static func loadDictations() -> [DictationEntry] {
+        guard let data = UserDefaults.standard.data(forKey: Keys.dictations),
+              let entries = try? JSONDecoder().decode([DictationEntry].self, from: data)
+        else { return [] }
+        return entries
+    }
+
+    private enum Keys {
+        static let address = "address"
+        static let tab = "tab"
+        static let speakVoiceID = "speak.voiceID"
+        static let speakLanguage = "speak.language"
+        static let speakSpeed = "speak.speed"
+        static let recentAddresses = "recentAddresses"
+        static let dictations = "dictations"
     }
 }
 

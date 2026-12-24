@@ -19,6 +19,12 @@ enum APIError: LocalizedError, Equatable {
 
 /// Talks to a VoiceStudio server over its REST API.
 struct APIClient: Sendable {
+    /// Parsed components of a pasted share link or server address.
+    struct ShareLink: Equatable, Sendable {
+        let address: String
+        let pin: String?
+    }
+
     /// VoiceStudio's "Share on your network" listens here unless configured otherwise.
     static let sharePort = 3901
 
@@ -47,6 +53,21 @@ struct APIClient: Sendable {
         parts.query = nil
         parts.fragment = nil
         return parts.url
+    }
+
+    /// Extracts both the server address and optional `?pin=...` from a pasted share link.
+    static func parseShareLink(_ input: String) -> ShareLink? {
+        let trimmed = input.asciiDigits.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let url = baseURL(from: trimmed) else { return nil }
+        let candidate = trimmed.contains("://") ? trimmed : "http://" + trimmed
+        let components = URLComponents(string: candidate)
+        let rawPin = components?.queryItems?
+            .first(where: { $0.name.lowercased() == "pin" })?
+            .value?
+            .asciiDigits
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let pin = (rawPin?.isEmpty == false) ? rawPin : nil
+        return ShareLink(address: url.absoluteString, pin: pin)
     }
 
     func voices() async throws -> [Voice] {
@@ -109,9 +130,10 @@ struct APIClient: Sendable {
         return try await send(request("generate", form: form))
     }
 
-    func transcribe(audio: Data) async throws -> String {
+    func transcribe(audio: Data, fileExtension: String = "wav") async throws -> String {
         var form = MultipartForm()
-        form.file("audio", filename: "audio.wav", data: audio)
+        let ext = fileExtension.isEmpty ? "wav" : fileExtension.lowercased()
+        form.file("audio", filename: "audio.\(ext)", data: audio)
         struct Transcript: Decodable { let text: String }
         return try decode(Transcript.self, from: await send(request("transcribe", form: form))).text
     }
@@ -187,8 +209,21 @@ struct MultipartForm: Sendable {
     }
 
     mutating func file(_ name: String, filename: String, data: Data) {
-        parts += Data("--\(boundary)\r\nContent-Disposition: form-data; name=\"\(name)\"; filename=\"\(filename)\"\r\nContent-Type: audio/wav\r\n\r\n".utf8)
+        let mime = Self.mimeType(for: filename)
+        parts += Data("--\(boundary)\r\nContent-Disposition: form-data; name=\"\(name)\"; filename=\"\(filename)\"\r\nContent-Type: \(mime)\r\n\r\n".utf8)
         parts += data
         parts += Data("\r\n".utf8)
+    }
+
+    private static func mimeType(for filename: String) -> String {
+        switch URL(fileURLWithPath: filename).pathExtension.lowercased() {
+        case "mp3": "audio/mpeg"
+        case "m4a", "mp4": "audio/mp4"
+        case "ogg": "audio/ogg"
+        case "flac": "audio/flac"
+        case "aac": "audio/aac"
+        case "caf": "audio/x-caf"
+        default: "audio/wav"
+        }
     }
 }

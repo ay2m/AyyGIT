@@ -7,6 +7,7 @@ struct DesignVoiceView: View {
     @State private var language = SpeechLanguage.auto
     @State private var design = VoiceDesign()
     @State private var isSaving = false
+    @State private var saveTask: Task<Void, Never>?
     @State private var errorMessage: String?
 
     private var canSave: Bool {
@@ -22,30 +23,98 @@ struct DesignVoiceView: View {
                         ForEach(SpeechLanguage.allCases) { Text($0.title).tag($0) }
                     }
                 }
+
+                Section("Quick presets") {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(VoiceDesign.presets) { preset in
+                                let isSelected = design == preset.design
+                                Button {
+                                    design = preset.design
+                                    if name.trimmingCharacters(in: .whitespaces).isEmpty {
+                                        name = preset.title
+                                    }
+                                } label: {
+                                    Label(preset.title, systemImage: preset.symbol)
+                                }
+                                .buttonStyle(.bordered)
+                                .controlSize(.small)
+                                .tint(isSelected ? .accentColor : .secondary)
+                            }
+                        }
+                        .padding(.vertical, 2)
+                    }
+
+                    HStack {
+                        Button("Randomize", systemImage: "dice") {
+                            design = VoiceDesign.random()
+                        }
+                        .buttonStyle(.borderless)
+                        Spacer()
+                        if !design.isEmpty {
+                            Button("Reset", systemImage: "arrow.counterclockwise") {
+                                design = VoiceDesign()
+                            }
+                            .buttonStyle(.borderless)
+                            .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+
                 Section {
                     trait("Gender", $design.gender, VoiceDesign.genders)
                     trait("Age", $design.age, VoiceDesign.ages)
                     trait("Pitch", $design.pitch, VoiceDesign.pitches)
                     trait("Style", $design.style, VoiceDesign.styles)
                     trait("English accent", $design.accent, VoiceDesign.accents)
+                } header: {
+                    Text("Traits")
                 } footer: {
                     Text("Choose at least one trait. Saving can take a few minutes the first time.")
                 }
+
+                if !design.selectedTraits.isEmpty {
+                    Section("Summary") {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 6) {
+                                ForEach(design.selectedTraits, id: \.self) { trait in
+                                    Text(LocalizedStringKey(trait))
+                                        .font(.caption)
+                                        .padding(.horizontal, 10)
+                                        .padding(.vertical, 5)
+                                        .background(Capsule().fill(Color.accentColor.opacity(0.14)))
+                                        .foregroundStyle(.tint)
+                                }
+                            }
+                            .padding(.vertical, 2)
+                        }
+                    }
+                }
+
                 ErrorText(message: errorMessage)
             }
             .navigationTitle("Design a voice")
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineNavigationTitle()
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") {
+                        saveTask?.cancel()
+                        dismiss()
+                    }
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     if isSaving {
                         ProgressView()
                     } else {
-                        Button("Save") { Task { await save() } }.disabled(!canSave)
+                        Button("Save") {
+                            saveTask = Task { await save() }
+                        }
+                        .disabled(!canSave)
                     }
                 }
             }
             .interactiveDismissDisabled(isSaving)
+            .onDisappear { saveTask?.cancel() }
         }
     }
 
@@ -59,12 +128,19 @@ struct DesignVoiceView: View {
     private func save() async {
         guard let client = model.client else { return }
         isSaving = true
-        defer { isSaving = false }
+        errorMessage = nil
+        defer {
+            isSaving = false
+            saveTask = nil
+        }
         do {
             try await client.designVoice(name: name.trimmingCharacters(in: .whitespaces),
                                          language: language.rawValue, design: design)
+            try Task.checkCancellation()
             await model.refresh()
             dismiss()
+        } catch is CancellationError {
+            // User cancelled intentionally.
         } catch {
             errorMessage = error.localizedDescription
         }

@@ -15,11 +15,13 @@ struct NewVoiceView: View {
 
     /// Shorter clips give the engine too little to copy.
     private static let minimumSeconds: TimeInterval = 3
+    private static let idealMinimumSeconds: TimeInterval = 5
+    private static let idealMaximumSeconds: TimeInterval = 15
+    private static let playerID = "newvoice:preview"
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var recorder = Recorder()
-    @State private var player = Player()
     @State private var name = ""
     @State private var language = SpeechLanguage.arabic
     @State private var hasPermission = false
@@ -31,6 +33,16 @@ struct NewVoiceView: View {
     /// The imported file if there is one, otherwise what was just recorded.
     private var clip: Clip? {
         imported ?? recorder.recording.map { Clip(data: $0, fileExtension: "wav", seconds: recorder.seconds) }
+    }
+
+    private var activeSeconds: TimeInterval {
+        recorder.isRecording ? recorder.seconds : (clip?.seconds ?? 0)
+    }
+
+    private var durationColor: Color {
+        if activeSeconds < Self.minimumSeconds { return .orange }
+        if activeSeconds <= Self.idealMaximumSeconds { return .green }
+        return .accentColor
     }
 
     private var canSave: Bool {
@@ -48,14 +60,55 @@ struct NewVoiceView: View {
                         ForEach(SpeechLanguage.allCases) { Text($0.title).tag($0) }
                     }
                 }
+
+                Section {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label("Sample script", systemImage: "text.quote")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Text(language.samplePrompt)
+                            .font(.callout)
+                            .foregroundStyle(.primary)
+                    }
+                    .padding(.vertical, 2)
+                }
+
                 Section {
                     RecordButton(recorder: recorder)
+
+                    if activeSeconds > 0 {
+                        VStack(alignment: .leading, spacing: 4) {
+                            ProgressView(value: min(activeSeconds, Self.idealMaximumSeconds), total: Self.idealMaximumSeconds)
+                                .tint(durationColor)
+                            HStack {
+                                Text(durationHint)
+                                    .font(.caption)
+                                    .foregroundStyle(activeSeconds < Self.minimumSeconds && !recorder.isRecording ? .red : .secondary)
+                                Spacer()
+                                Text(Duration.seconds(activeSeconds).formatted(.time(pattern: .minuteSecond)))
+                                    .font(.caption)
+                                    .monospacedDigit()
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+
                     Button("Choose an audio file", systemImage: "folder") { importing = true }
                         .disabled(recorder.isRecording)
-                    if let fileName = imported?.fileName { Text(fileName).foregroundStyle(.secondary) }
-                    if let clip {
-                        Button("Play recording", systemImage: "play.circle") {
-                            do { try player.play(clip.data) } catch { saveError = error.localizedDescription }
+                    if let fileName = imported?.fileName {
+                        Text(fileName).foregroundStyle(.secondary)
+                    }
+                    if let clip, !recorder.isRecording {
+                        AudioPlayerBar(
+                            id: Self.playerID,
+                            data: clip.data,
+                            player: model.player,
+                            durationHint: clip.seconds
+                        ) { message in
+                            saveError = message
+                        }
+                        Button("Discard clip", systemImage: "trash", role: .destructive) {
+                            discardClip()
                         }
                     }
                 } footer: {
@@ -65,13 +118,14 @@ struct NewVoiceView: View {
                         Text("Read a few sentences in a quiet room. 5 to 15 seconds works best.")
                     }
                 }
+
                 Section {
                     Toggle("This is my voice, or I have the speaker's permission", isOn: $hasPermission)
                     ErrorText(message: saveError ?? recorder.errorMessage)
                 }
             }
             .navigationTitle("New voice")
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineNavigationTitle()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -89,11 +143,35 @@ struct NewVoiceView: View {
                 if recording {
                     saveError = nil
                     imported = nil
+                    if model.player.isActive(id: Self.playerID) { model.player.stop() }
                 }
             }
-            .onDisappear { recorder.discard() }
+            .onDisappear {
+                if model.player.isActive(id: Self.playerID) { model.player.stop() }
+                recorder.discard()
+            }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.audio]) { load($0) }
         }
+    }
+
+    private var durationHint: String {
+        if activeSeconds < Self.minimumSeconds {
+            return String(localized: "Keep going — at least 3 seconds needed")
+        }
+        if activeSeconds < Self.idealMinimumSeconds {
+            return String(localized: "Usable — 5 to 15 seconds works best")
+        }
+        if activeSeconds <= Self.idealMaximumSeconds {
+            return String(localized: "Great length for voice cloning")
+        }
+        return String(localized: "Ready to save")
+    }
+
+    private func discardClip() {
+        if model.player.isActive(id: Self.playerID) { model.player.stop() }
+        imported = nil
+        recorder.discard()
+        saveError = nil
     }
 
     private func load(_ result: Result<URL, any Error>) {
@@ -117,6 +195,7 @@ struct NewVoiceView: View {
 
     private func save() async {
         guard let client = model.client, let clip else { return }
+        if model.player.isActive(id: Self.playerID) { model.player.stop() }
         isSaving = true
         defer { isSaving = false }
         do {

@@ -203,4 +203,82 @@ struct APIClientTests {
         _ = try await client(json: "RIFF").voiceAudio(id: "ab12")
         #expect(StubProtocol.last?.url?.path == "/profiles/ab12/audio")
     }
+
+    @Test func parsesShareLinkWithAndWithoutPin() {
+        let withPin = APIClient.parseShareLink("http://192.168.1.5:3901/?pin=654321")
+        #expect(withPin == APIClient.ShareLink(address: "http://192.168.1.5:3901", pin: "654321"))
+
+        let arabicPin = APIClient.parseShareLink("http://١٩٢.١٦٨.١.٥:3901/?pin=١٢٣٤٥٦")
+        #expect(arabicPin == APIClient.ShareLink(address: "http://192.168.1.5:3901", pin: "123456"))
+
+        let withoutPin = APIClient.parseShareLink("192.168.1.5")
+        #expect(withoutPin == APIClient.ShareLink(address: "http://192.168.1.5:3901", pin: nil))
+
+        #expect(APIClient.parseShareLink("not a url") == nil)
+    }
+
+    @Test func transcribeUsesImportedFileExtensionAndMimeType() async throws {
+        _ = try await client(json: #"{"text":"hi"}"#).transcribe(audio: Data("M4A".utf8), fileExtension: "M4A")
+        #expect(StubProtocol.lastBody.contains("filename=\"audio.m4a\""))
+        #expect(StubProtocol.lastBody.contains("Content-Type: audio/mp4"))
+    }
+
+    @Test @MainActor func audioCacheStoresRetrievesAndClearsOnDisconnect() {
+        let model = AppModel()
+        let sample = Data("WAV".utf8)
+        model.storeAudio(sample, forKey: "voice:1")
+        #expect(model.cachedAudio(forKey: "voice:1") == sample)
+
+        model.removeCachedAudio(forKey: "voice:1")
+        #expect(model.cachedAudio(forKey: "voice:1") == nil)
+
+        model.storeAudio(sample, forKey: "take:2")
+        model.disconnect()
+        #expect(model.cachedAudio(forKey: "take:2") == nil)
+    }
+
+    @Test @MainActor func speakHandoffUpdatesDraftAndSelectsSpeakTab() {
+        let model = AppModel()
+        model.selectedTab = .voices
+        model.speak(text: "Hello world", voiceID: "v1")
+        #expect(model.selectedTab == .speak)
+        #expect(model.draftText == "Hello world")
+        #expect(model.draftVoiceID == "v1")
+    }
+
+    @Test @MainActor func dictationHistoryRecordsDeduplicatesAndDeletes() {
+        let model = AppModel()
+        model.clearDictations()
+        model.recordDictation("First note")
+        model.recordDictation("First note")
+        model.recordDictation("Second note")
+        #expect(model.dictations.count == 2)
+        #expect(model.dictations.first?.text == "Second note")
+
+        if let id = model.dictations.first?.id {
+            model.deleteDictation(id: id)
+        }
+        #expect(model.dictations.count == 1)
+        #expect(model.dictations.first?.text == "First note")
+        model.clearDictations()
+        #expect(model.dictations.isEmpty)
+    }
+
+    @Test func voiceDesignPresetsAndRandomAreNonEmpty() {
+        for preset in VoiceDesign.presets {
+            #expect(!preset.design.isEmpty)
+            #expect(!preset.design.selectedTraits.isEmpty)
+        }
+        let random = VoiceDesign.random()
+        #expect(!random.isEmpty)
+    }
+
+    @Test func voiceKindHelpersDistinguishDesignedAndCloned() {
+        let designed = Voice(id: "1", name: "A", language: "English", kind: "design")
+        let cloned = Voice(id: "2", name: "B", language: "Arabic", kind: "clone")
+        #expect(designed.isDesigned)
+        #expect(!cloned.isDesigned)
+        #expect(designed.kindSymbol == "slider.horizontal.3")
+        #expect(cloned.kindSymbol == "waveform")
+    }
 }
