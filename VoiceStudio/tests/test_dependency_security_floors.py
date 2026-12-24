@@ -74,3 +74,9 @@ def test_duplicate_lock_entries_cannot_hide_a_vulnerable_version():
     resolved = _resolved_versions(packages, floors)
     assert resolved == {"demo": [Version("2.0"), Version("0.9")]}
     assert _versions_below_floors(resolved, floors) == {"demo": ["0.9"]}
+
+
+def test_orjson_is_not_locked():
+    # No patched release exists; stanza>=1.15 would bring it back.
+    lock = tomllib.loads(Path("uv.lock").read_text(encoding="utf-8"))
+    assert "orjson" not in {package["name"].lower() for package in lock["package"]}
