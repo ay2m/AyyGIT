@@ -19,6 +19,7 @@ the frozen-backend fallback mirror it for their toolchains.
 
 ### Changed
 - Dependencies with critical security advisories are upgraded, including Pillow 13, Gradio 6.34, and Tauri 2.12; building the desktop app now needs Rust 1.89
+- Dependencies with high-severity security advisories are upgraded, including Transformers 5.27, Hugging Face Hub 2 and Stanza 1.15; PyTorch stays on 2.8
 - Dictation now carries one native output session from shortcut-down through final delivery, restores text, HTML, image, or file-list clipboards only when untouched, keeps Wayland copy-safe unless current-focus insertion is explicitly enabled, and retries silent Sherpa speech only through an already-installed local ASR model (#1175)
 - The backend binds its port immediately and reports startup progress live — `/health` answers 503-with-step and a new `/startup/progress` endpoint lists every step while PyTorch, API routes, and database migrations load in the background, so "starting at step X" is never mistakable for "dead"; the desktop splash narrates each step (#1550)
 
