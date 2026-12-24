@@ -82,6 +82,14 @@ struct APIClient: Sendable {
         return ShareLink(address: url.absoluteString, pin: pin)
     }
 
+    /// VoiceStudio refuses renaming, deleting and its admin tools over the network, even with
+    /// the right PIN. Those are only offered when the app runs on the server's own computer.
+    var canManage: Bool {
+        guard backend == .voiceStudio else { return true }
+        let host = baseURL.host() ?? ""
+        return ["localhost", "::1", "[::1]"].contains(host) || host.hasPrefix("127.")
+    }
+
     // MARK: - Voices
 
     func voices() async throws -> [Voice] {
@@ -472,6 +480,10 @@ struct APIClient: Sendable {
         }
         var request = URLRequest(url: url)
         if !pin.isEmpty { request.setValue(pin, forHTTPHeaderField: "x-omnivoice-pin") }
+        // A share PIN is all digits; anything else is a server access key.
+        if !pin.isEmpty, !pin.allSatisfy(\.isNumber) {
+            request.setValue("Bearer \(pin)", forHTTPHeaderField: "Authorization")
+        }
         if let form {
             request.httpMethod = "POST"
             request.setValue(form.contentType, forHTTPHeaderField: "Content-Type")

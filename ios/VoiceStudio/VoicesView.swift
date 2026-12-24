@@ -202,8 +202,10 @@ struct VoicesView: View {
             .tint(.accentColor)
         }
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            Button("Delete", systemImage: "trash") { deleting = voice }.tint(.red)
-            if model.backend == .voiceStudio {
+            if model.canManage {
+                Button("Delete", systemImage: "trash") { deleting = voice }.tint(.red)
+            }
+            if model.backend == .voiceStudio, model.canManage {
                 Button("Rename", systemImage: "pencil") {
                     newName = voice.name
                     renaming = voice
@@ -223,15 +225,17 @@ struct VoicesView: View {
                     preview: SharePreview(voice.name)
                 )
             }
-            Divider()
-            if model.backend == .voiceStudio {
-                Button("Rename", systemImage: "pencil") {
-                    newName = voice.name
-                    renaming = voice
+            if model.canManage {
+                Divider()
+                if model.backend == .voiceStudio {
+                    Button("Rename", systemImage: "pencil") {
+                        newName = voice.name
+                        renaming = voice
+                    }
                 }
-            }
-            Button("Delete", systemImage: "trash", role: .destructive) {
-                deleting = voice
+                Button("Delete", systemImage: "trash", role: .destructive) {
+                    deleting = voice
+                }
             }
         }
     }

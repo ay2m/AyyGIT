@@ -132,7 +132,7 @@ struct NewVoiceView: View {
                                     Label("Clean audio with AI", systemImage: "sparkles")
                                 }
                             }
-                            .disabled(isCleaning || clip.isCleaned)
+                            .disabled(isCleaning || clip.isCleaned || !model.canManage)
                         }
 
                         Button("Discard clip", systemImage: "trash", role: .destructive) {

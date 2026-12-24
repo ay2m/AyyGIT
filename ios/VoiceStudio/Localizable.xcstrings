@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Some actions are available only on the computer running the server.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعض الإجراءات متاحة فقط على الكمبيوتر الذي يشغّل الخادم."
+          }
+        }
+      }
+    },
     "": {
       "localizations": {
         "ar": {

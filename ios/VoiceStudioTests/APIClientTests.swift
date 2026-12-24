@@ -72,6 +72,28 @@ struct APIClientTests {
         #expect(StubProtocol.last?.value(forHTTPHeaderField: "x-omnivoice-pin") == nil)
     }
 
+    @Test func accessKeyIsSentAsBearerToken() async throws {
+        _ = try await client(pin: "0a1b2c3d4e5f").voices()
+        #expect(StubProtocol.last?.value(forHTTPHeaderField: "Authorization") == "Bearer 0a1b2c3d4e5f")
+    }
+
+    @Test func digitPinIsNotSentAsBearerToken() async throws {
+        _ = try await client(pin: "123456").voices()
+        #expect(StubProtocol.last?.value(forHTTPHeaderField: "Authorization") == nil)
+    }
+
+    @Test(arguments: [
+        ("127.0.0.1:3900", true), ("localhost:3900", true), ("http://[::1]:3900", true),
+        ("192.168.1.5", false), ("100.76.77.57", false), ("studio.local", false),
+    ])
+    func managingIsOnlyOfferedOnTheServerComputer(address: String, expected: Bool) throws {
+        #expect(try APIClient(address: address, pin: "123456").canManage == expected)
+    }
+
+    @Test func integratedServerKeepsManagingOverTheNetwork() throws {
+        #expect(try APIClient(address: "192.168.1.5", pin: "", backend: .integrated).canManage)
+    }
+
     @Test func wrongPinIsReported() async throws {
         let api = try client(status: 401, json: #"{"detail":"PIN required"}"#)
         await #expect(throws: APIError.wrongPIN) { try await api.voices() }

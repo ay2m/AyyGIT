@@ -73,6 +73,13 @@ struct RootView: View {
 }
 
 /// A red line of text for whatever just went wrong.
+/// Explains why some actions are missing or greyed out.
+struct ComputerOnlyNote: View {
+    var body: some View {
+        Text("Some actions are available only on the computer running the server.")
+    }
+}
+
 struct ErrorText: View {
     let message: String?
 

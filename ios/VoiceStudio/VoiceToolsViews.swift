@@ -24,8 +24,12 @@ struct ArchetypeGalleryView: View {
                         Spacer()
                     }
                 } else {
-                    ForEach(archetypes) { archetype in
-                        row(archetype)
+                    Section {
+                        ForEach(archetypes) { archetype in
+                            row(archetype)
+                        }
+                    } footer: {
+                        if !model.canManage { ComputerOnlyNote() }
                     }
                 }
             }
@@ -119,6 +123,7 @@ struct ArchetypeGalleryView: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.small)
+                    .disabled(!model.canManage)
                 }
             }
 

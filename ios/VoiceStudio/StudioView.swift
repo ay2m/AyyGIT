@@ -59,6 +59,7 @@ struct StudioView: View {
                                 color: .teal
                             )
                         }
+                        .disabled(!model.canManage)
 
                         NavigationLink {
                             PronunciationView()
@@ -70,6 +71,7 @@ struct StudioView: View {
                                 color: .orange
                             )
                         }
+                        .disabled(!model.canManage)
 
                         NavigationLink {
                             WatermarkView()
@@ -84,7 +86,7 @@ struct StudioView: View {
                     }
                 }
 
-                Section("Server") {
+                Section {
                     NavigationLink {
                         ServerMonitorView()
                     } label: {
@@ -95,6 +97,11 @@ struct StudioView: View {
                             color: .gray
                         )
                     }
+                    .disabled(!model.canManage)
+                } header: {
+                    Text("Server")
+                } footer: {
+                    if !model.canManage { ComputerOnlyNote() }
                 }
             }
             .navigationTitle("Studio")

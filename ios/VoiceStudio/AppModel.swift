@@ -89,6 +89,8 @@ final class AppModel {
         return host
     }
 
+    var canManage: Bool { client?.canManage ?? true }
+
     var backend: ServerBackend {
         client?.backend ?? .voiceStudio
     }

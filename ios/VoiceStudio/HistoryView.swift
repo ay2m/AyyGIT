@@ -28,7 +28,15 @@ struct HistoryView: View {
         NavigationStack {
             List {
                 ErrorText(message: errorMessage)
-                ForEach(shown) { take in row(take) }
+                if model.canManage {
+                    ForEach(shown) { take in row(take) }
+                } else if !shown.isEmpty {
+                    Section {
+                        ForEach(shown) { take in row(take) }
+                    } footer: {
+                        ComputerOnlyNote()
+                    }
+                }
             }
             .overlay {
                 if takes.isEmpty, errorMessage == nil {
@@ -63,7 +71,7 @@ struct HistoryView: View {
 
                     Toggle("Starred only", systemImage: starredOnly ? "star.fill" : "star", isOn: $starredOnly)
 
-                    if !takes.isEmpty, model.backend == .voiceStudio {
+                    if !takes.isEmpty, model.backend == .voiceStudio, model.canManage {
                         Button("Clear all", systemImage: "trash") {
                             confirmingClearAll = true
                         }
@@ -135,13 +143,17 @@ struct HistoryView: View {
             }
         }
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            Button("Delete", systemImage: "trash") { deleting = take }.tint(.red)
+            if model.canManage {
+                Button("Delete", systemImage: "trash") { deleting = take }.tint(.red)
+            }
         }
         .swipeActions(edge: .leading) {
-            Button(take.isStarred ? "Unstar" : "Star", systemImage: take.isStarred ? "star.slash" : "star") {
-                Task { await toggleStar(take) }
+            if model.canManage {
+                Button(take.isStarred ? "Unstar" : "Star", systemImage: take.isStarred ? "star.slash" : "star") {
+                    Task { await toggleStar(take) }
+                }
+                .tint(.yellow)
             }
-            .tint(.yellow)
         }
         .contextMenu {
             Button(isPlaying ? "Stop" : "Play", systemImage: isPlaying ? "stop.circle" : "play.circle") {
@@ -155,15 +167,19 @@ struct HistoryView: View {
                     Clipboard.copy(text)
                 }
             }
-            Button(take.isStarred ? "Unstar" : "Star", systemImage: take.isStarred ? "star.slash" : "star") {
-                Task { await toggleStar(take) }
+            if model.canManage {
+                Button(take.isStarred ? "Unstar" : "Star", systemImage: take.isStarred ? "star.slash" : "star") {
+                    Task { await toggleStar(take) }
+                }
             }
             if let client = model.client, let path = take.audioPath {
                 ShareLink(item: RemoteTake(client: client, path: path), preview: SharePreview(take.text ?? "AyyGit"))
             }
-            Divider()
-            Button("Delete", systemImage: "trash", role: .destructive) {
-                deleting = take
+            if model.canManage {
+                Divider()
+                Button("Delete", systemImage: "trash", role: .destructive) {
+                    deleting = take
+                }
             }
         }
     }

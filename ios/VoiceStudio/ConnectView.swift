@@ -124,7 +124,10 @@ struct ConnectView: View {
                 if canConnect { Task { await model.connect() } }
             }
         #if os(iOS)
-        return field.keyboardType(.asciiCapableNumberPad)
+        return field
+            .keyboardType(.asciiCapable)
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
         #else
         return field
         #endif
