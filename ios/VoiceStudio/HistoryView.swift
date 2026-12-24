@@ -45,7 +45,7 @@ struct HistoryView: View {
         } label: {
             HStack {
                 VStack(alignment: .leading) {
-                    Text(take.text ?? "").lineLimit(2).foregroundStyle(.primary)
+                    Text(take.text ?? "").lineLimit(2).foregroundStyle(Color.primary)
                     HStack {
                         if let voice = model.voices.first(where: { $0.id == take.profileID }) { Text(voice.name) }
                         if let created = take.createdAt {

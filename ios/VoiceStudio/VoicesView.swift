@@ -26,7 +26,7 @@ struct VoicesView: View {
                     } label: {
                         HStack {
                             VStack(alignment: .leading) {
-                                Text(voice.name).foregroundStyle(.primary)
+                                Text(voice.name).foregroundStyle(Color.primary)
                                 if let language = voice.language {
                                     Text(SpeechLanguage(rawValue: language)?.title ?? language)
                                         .font(.caption)
