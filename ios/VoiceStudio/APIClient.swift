@@ -1,0 +1,149 @@
+import Foundation
+
+enum APIError: LocalizedError, Equatable {
+    case badAddress
+    case wrongPIN
+    case server(Int, String?)
+    case badResponse
+
+    var errorDescription: String? {
+        switch self {
+        case .badAddress: String(localized: "That server address isn't valid.")
+        case .wrongPIN: String(localized: "Wrong PIN. Check the PIN shown on your computer.")
+        case .server(let status, let detail):
+            detail ?? String(localized: "The server returned error \(status).")
+        case .badResponse: String(localized: "That address didn't answer like a VoiceStudio server.")
+        }
+    }
+}
+
+/// Talks to a VoiceStudio server over its REST API.
+struct APIClient: Sendable {
+    /// VoiceStudio's "Share on your network" listens here unless configured otherwise.
+    static let sharePort = 3901
+
+    let baseURL: URL
+    private let pin: String
+    private let session: URLSession
+
+    init(address: String, pin: String, session: URLSession = .shared) throws {
+        guard let url = Self.baseURL(from: address) else { throw APIError.badAddress }
+        self.baseURL = url
+        self.pin = pin.asciiDigits.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.session = session
+    }
+
+    /// Accepts what people actually type: a bare IP, a host and port, or a pasted share link.
+    static func baseURL(from address: String) -> URL? {
+        var text = address.asciiDigits.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty, !text.contains(where: \.isWhitespace) else { return nil }
+        if !text.contains("://") { text = "http://" + text }
+        guard var parts = URLComponents(string: text),
+              let scheme = parts.scheme?.lowercased(), ["http", "https"].contains(scheme),
+              let host = parts.host, !host.isEmpty
+        else { return nil }
+        if scheme == "http", parts.port == nil { parts.port = sharePort }
+        parts.path = ""
+        parts.query = nil
+        parts.fragment = nil
+        return parts.url
+    }
+
+    func voices() async throws -> [Voice] {
+        try decode([Voice].self, from: await send(request("profiles")))
+    }
+
+    func voiceAudio(id: String) async throws -> Data {
+        try await send(request("profiles/\(id)/audio"))
+    }
+
+    func createVoice(name: String, language: String, audio: Data) async throws {
+        var form = MultipartForm()
+        form.field("name", name)
+        form.field("kind", "clone")
+        form.field("language", language)
+        form.file("ref_audio", filename: "voice.wav", data: audio)
+        _ = try await send(request("profiles", form: form))
+    }
+
+    func generate(text: String, voiceID: String, language: String) async throws -> Data {
+        var form = MultipartForm()
+        form.field("text", text)
+        form.field("profile_id", voiceID)
+        form.field("language", language)
+        return try await send(request("generate", form: form))
+    }
+
+    func transcribe(audio: Data) async throws -> String {
+        var form = MultipartForm()
+        form.file("audio", filename: "audio.wav", data: audio)
+        struct Transcript: Decodable { let text: String }
+        return try decode(Transcript.self, from: await send(request("transcribe", form: form))).text
+    }
+
+    private func request(_ path: String, form: MultipartForm? = nil) -> URLRequest {
+        var request = URLRequest(url: baseURL.appending(path: path))
+        if !pin.isEmpty { request.setValue(pin, forHTTPHeaderField: "x-omnivoice-pin") }
+        if let form {
+            request.httpMethod = "POST"
+            request.setValue(form.contentType, forHTTPHeaderField: "Content-Type")
+            request.httpBody = form.body
+            // The first generation loads the model, which can take minutes.
+            request.timeoutInterval = 600
+        } else {
+            request.timeoutInterval = 30
+        }
+        return request
+    }
+
+    private func send(_ request: URLRequest) async throws -> Data {
+        let (data, response) = try await session.data(for: request)
+        guard let status = (response as? HTTPURLResponse)?.statusCode else { throw APIError.badResponse }
+        switch status {
+        case 200..<300: return data
+        case 401: throw APIError.wrongPIN
+        default:
+            throw APIError.server(status, Self.failureMessage(in: data))
+        }
+    }
+
+    /// VoiceStudio sends `detail` as text, or as an object with a `message`.
+    private static func failureMessage(in data: Data) -> String? {
+        let body = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+        let detail = body?["detail"]
+        return detail as? String ?? (detail as? [String: Any])?["message"] as? String
+    }
+
+    private func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {
+        do { return try JSONDecoder().decode(type, from: data) } catch { throw APIError.badResponse }
+    }
+}
+
+extension String {
+    /// Arabic keyboards type ١٢٣, which a server can't match against 123.
+    var asciiDigits: String {
+        String(map { character in
+            guard character.unicodeScalars.first?.properties.generalCategory == .decimalNumber,
+                  let value = character.wholeNumberValue else { return character }
+            return Character(String(value))
+        })
+    }
+}
+
+struct MultipartForm: Sendable {
+    private let boundary = "VoiceStudio-\(UUID().uuidString)"
+    private var parts = Data()
+
+    var contentType: String { "multipart/form-data; boundary=\(boundary)" }
+    var body: Data { parts + Data("--\(boundary)--\r\n".utf8) }
+
+    mutating func field(_ name: String, _ value: String) {
+        parts += Data("--\(boundary)\r\nContent-Disposition: form-data; name=\"\(name)\"\r\n\r\n\(value)\r\n".utf8)
+    }
+
+    mutating func file(_ name: String, filename: String, data: Data) {
+        parts += Data("--\(boundary)\r\nContent-Disposition: form-data; name=\"\(name)\"; filename=\"\(filename)\"\r\nContent-Type: audio/wav\r\n\r\n".utf8)
+        parts += data
+        parts += Data("\r\n".utf8)
+    }
+}
