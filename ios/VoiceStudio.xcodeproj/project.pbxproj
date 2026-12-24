@@ -15,9 +15,11 @@
 		6CF4CE1DFED89FC7CFD481F6 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4268938449047AA47AC30A0 /* APIClient.swift */; };
 		745CEDCB21C7F02FD263C63F /* VoicesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC68755326B03A65E1FAA41D /* VoicesView.swift */; };
 		76A47E6204481122044EE6A9 /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B1CC025CB61C241F4202F76 /* Audio.swift */; };
+		77C7A9A8744CF983A40401E9 /* DesignVoiceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22F6FAC6F490B8545CF923EE /* DesignVoiceView.swift */; };
 		7F52C4797ADBE27151D32DCE /* SpeakView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA27CDFDD0793A2856E80236 /* SpeakView.swift */; };
 		8485D50A5A5C3BF8C79C972B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CD1ECC320813C0E86B3F71A9 /* Assets.xcassets */; };
 		92C1F4FE364D88411211B773 /* ConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44DB4378C5D9FA9E65C4F447 /* ConnectView.swift */; };
+		9E8E538D6E36530365C65FD1 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5236DCDAF334315077877B1 /* HistoryView.swift */; };
 		BB005C06CDF773BBB1F31100 /* DictateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C678FEB3B8AC780EE0C5C363 /* DictateView.swift */; };
 		E1957E9FB48D3DB579931289 /* NewVoiceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 833A15C357851D5405D3D5C8 /* NewVoiceView.swift */; };
 		F1EA4503FA1AF7A3DB64A116 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A6B650DEC852A634AA81CD7 /* App.swift */; };
@@ -35,6 +37,7 @@
 
 /* Begin PBXFileReference section */
 		161B48ECDE68022BAEB7155D /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		22F6FAC6F490B8545CF923EE /* DesignVoiceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignVoiceView.swift; sourceTree = "<group>"; };
 		37891172C51E07FE73B65A69 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		44DB4378C5D9FA9E65C4F447 /* ConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectView.swift; sourceTree = "<group>"; };
 		7A6B650DEC852A634AA81CD7 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
@@ -42,6 +45,7 @@
 		833A15C357851D5405D3D5C8 /* NewVoiceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewVoiceView.swift; sourceTree = "<group>"; };
 		97230055627084F919C8C222 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		9B1CC025CB61C241F4202F76 /* Audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
+		B5236DCDAF334315077877B1 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		BA27CDFDD0793A2856E80236 /* SpeakView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakView.swift; sourceTree = "<group>"; };
 		C678FEB3B8AC780EE0C5C363 /* DictateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictateView.swift; sourceTree = "<group>"; };
 		CC68755326B03A65E1FAA41D /* VoicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoicesView.swift; sourceTree = "<group>"; };
@@ -62,7 +66,9 @@
 				CD1ECC320813C0E86B3F71A9 /* Assets.xcassets */,
 				9B1CC025CB61C241F4202F76 /* Audio.swift */,
 				44DB4378C5D9FA9E65C4F447 /* ConnectView.swift */,
+				22F6FAC6F490B8545CF923EE /* DesignVoiceView.swift */,
 				C678FEB3B8AC780EE0C5C363 /* DictateView.swift */,
+				B5236DCDAF334315077877B1 /* HistoryView.swift */,
 				97230055627084F919C8C222 /* InfoPlist.xcstrings */,
 				37891172C51E07FE73B65A69 /* Localizable.xcstrings */,
 				FF8DFB7AE2A92E697FEFC7E1 /* Models.swift */,
@@ -209,7 +215,9 @@
 				644C9E66308DD0C14F67BBFE /* AppModel.swift in Sources */,
 				76A47E6204481122044EE6A9 /* Audio.swift in Sources */,
 				92C1F4FE364D88411211B773 /* ConnectView.swift in Sources */,
+				77C7A9A8744CF983A40401E9 /* DesignVoiceView.swift in Sources */,
 				BB005C06CDF773BBB1F31100 /* DictateView.swift in Sources */,
+				9E8E538D6E36530365C65FD1 /* HistoryView.swift in Sources */,
 				6002850C54C973537607CBFC /* Models.swift in Sources */,
 				E1957E9FB48D3DB579931289 /* NewVoiceView.swift in Sources */,
 				7F52C4797ADBE27151D32DCE /* SpeakView.swift in Sources */,

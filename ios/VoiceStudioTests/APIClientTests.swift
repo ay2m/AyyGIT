@@ -141,6 +141,64 @@ struct APIClientTests {
         #expect(StubProtocol.lastBody.contains("name=\"audio\"; filename=\"audio.wav\""))
     }
 
+    @Test func listsHistoryWithMissingFields() async throws {
+        let json = #"[{"id":"t1","text":null,"profile_id":null,"audio_path":"t1.wav","created_at":10,"starred":1,"mode":"clone"}]"#
+        let takes = try await client(json: json).history()
+        #expect(takes == [Take(id: "t1", text: nil, profileID: nil, audioPath: "t1.wav", createdAt: 10, isStarred: true)])
+        #expect(StubProtocol.last?.url?.path == "/history")
+    }
+
+    @Test func takeAudioComesFromTheAudioFolder() async throws {
+        _ = try await client(json: "RIFF").takeAudio(path: "t1.wav")
+        #expect(StubProtocol.last?.url?.path == "/audio/t1.wav")
+        #expect(StubProtocol.last?.value(forHTTPHeaderField: "x-omnivoice-pin") == "123456")
+    }
+
+    @Test func starsATake() async throws {
+        try await client(json: "{}").setStarred(true, takeID: "t1")
+        #expect(StubProtocol.last?.httpMethod == "PUT")
+        #expect(StubProtocol.last?.url?.path == "/history/t1/starred")
+        #expect(StubProtocol.lastBody == #"{"starred":true}"#)
+    }
+
+    @Test func deletesATakeAndAVoice() async throws {
+        let api = try client(json: "{}")
+        try await api.deleteTake(id: "t1")
+        #expect(StubProtocol.last?.httpMethod == "DELETE")
+        #expect(StubProtocol.last?.url?.path == "/history/t1")
+        try await api.deleteVoice(id: "ab12")
+        #expect(StubProtocol.last?.url?.path == "/profiles/ab12")
+    }
+
+    @Test func renamesAVoice() async throws {
+        try await client(json: "{}").renameVoice(id: "ab12", to: "Huda")
+        #expect(StubProtocol.last?.httpMethod == "PUT")
+        #expect(StubProtocol.last?.url?.path == "/profiles/ab12")
+        #expect(StubProtocol.lastBody == #"{"name":"Huda"}"#)
+    }
+
+    @Test func designsAVoiceFromTheChosenTraits() async throws {
+        let api = try client(json: "{}")
+        let design = VoiceDesign(gender: "female", age: "Auto", pitch: "low pitch", style: "Auto", accent: "Auto")
+        try await api.designVoice(name: "Nora", language: "English", design: design)
+        #expect(StubProtocol.lastBody.contains("name=\"kind\"\r\n\r\ndesign"))
+        #expect(StubProtocol.lastBody.contains("name=\"instruct\"\r\n\r\nfemale, low pitch\r\n"))
+        #expect(StubProtocol.lastBody.contains(#""Gender":"female""#))
+        #expect(StubProtocol.lastBody.contains(#""Age":"Auto""#))
+        #expect(!design.isEmpty)
+        #expect(VoiceDesign().isEmpty)
+    }
+
+    @Test func importedFileKeepsItsExtension() async throws {
+        try await client(json: "{}").createVoice(name: "A", language: "Auto", audio: Data(), fileExtension: "M4A")
+        #expect(StubProtocol.lastBody.contains("filename=\"voice.m4a\""))
+    }
+
+    @Test func generateSendsSpeed() async throws {
+        _ = try await client(json: "RIFF").generate(text: "hi", voiceID: "ab12", language: "Auto", speed: 1.5)
+        #expect(StubProtocol.lastBody.contains("name=\"speed\"\r\n\r\n1.50"))
+    }
+
     @Test func voiceAudioUsesProfilePath() async throws {
         _ = try await client(json: "RIFF").voiceAudio(id: "ab12")
         #expect(StubProtocol.last?.url?.path == "/profiles/ab12/audio")

@@ -57,20 +57,55 @@ struct APIClient: Sendable {
         try await send(request("profiles/\(id)/audio"))
     }
 
-    func createVoice(name: String, language: String, audio: Data) async throws {
+    func createVoice(name: String, language: String, audio: Data, fileExtension: String = "wav") async throws {
         var form = MultipartForm()
         form.field("name", name)
         form.field("kind", "clone")
         form.field("language", language)
-        form.file("ref_audio", filename: "voice.wav", data: audio)
+        form.file("ref_audio", filename: "voice.\(fileExtension.lowercased())", data: audio)
         _ = try await send(request("profiles", form: form))
     }
 
-    func generate(text: String, voiceID: String, language: String) async throws -> Data {
+    func designVoice(name: String, language: String, design: VoiceDesign) async throws {
+        var form = MultipartForm()
+        form.field("name", name)
+        form.field("kind", "design")
+        form.field("language", language)
+        form.field("instruct", design.instruct)
+        form.field("vd_states", String(decoding: try JSONEncoder().encode(design.states), as: UTF8.self))
+        _ = try await send(request("profiles", form: form))
+    }
+
+    func renameVoice(id: String, to name: String) async throws {
+        _ = try await send(request("profiles/\(id)", method: "PUT", json: ["name": name]))
+    }
+
+    func deleteVoice(id: String) async throws {
+        _ = try await send(request("profiles/\(id)", method: "DELETE"))
+    }
+
+    func history() async throws -> [Take] {
+        try decode([Take].self, from: await send(request("history")))
+    }
+
+    func takeAudio(path: String) async throws -> Data {
+        try await send(request("audio/\(path)"))
+    }
+
+    func setStarred(_ starred: Bool, takeID: String) async throws {
+        _ = try await send(request("history/\(takeID)/starred", method: "PUT", json: ["starred": starred]))
+    }
+
+    func deleteTake(id: String) async throws {
+        _ = try await send(request("history/\(id)", method: "DELETE"))
+    }
+
+    func generate(text: String, voiceID: String, language: String, speed: Double = 1) async throws -> Data {
         var form = MultipartForm()
         form.field("text", text)
         form.field("profile_id", voiceID)
         form.field("language", language)
+        form.field("speed", String(format: "%.2f", speed))
         return try await send(request("generate", form: form))
     }
 
@@ -92,6 +127,16 @@ struct APIClient: Sendable {
             request.timeoutInterval = 600
         } else {
             request.timeoutInterval = 30
+        }
+        return request
+    }
+
+    private func request(_ path: String, method: String, json: (any Encodable)? = nil) throws -> URLRequest {
+        var request = request(path)
+        request.httpMethod = method
+        if let json {
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.httpBody = try JSONEncoder().encode(json)
         }
         return request
     }

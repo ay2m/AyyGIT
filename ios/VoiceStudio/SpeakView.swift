@@ -6,6 +6,7 @@ struct SpeakView: View {
     @State private var text = ""
     @State private var voiceID: String?
     @State private var language = SpeechLanguage.auto
+    @State private var speed = 1.0
     @State private var isGenerating = false
     @State private var errorMessage: String?
     @State private var audio: Data?
@@ -37,6 +38,10 @@ struct SpeakView: View {
                     Picker("Language", selection: $language) {
                         ForEach(SpeechLanguage.allCases) { Text($0.title).tag($0) }
                     }
+                    LabeledContent("Speed") {
+                        Text(speed, format: .number.precision(.fractionLength(1))) + Text(verbatim: "×")
+                    }
+                    Slider(value: $speed, in: 0.5...2, step: 0.1) { Text("Speed") }
                 }
                 Section {
                     Button {
@@ -68,7 +73,7 @@ struct SpeakView: View {
         isGenerating = true
         defer { isGenerating = false }
         do {
-            let result = try await client.generate(text: text, voiceID: id, language: language.rawValue)
+            let result = try await client.generate(text: text, voiceID: id, language: language.rawValue, speed: speed)
             let url = URL.temporaryDirectory.appending(path: "VoiceStudio.wav")
             try result.write(to: url, options: .atomic)
             audio = result

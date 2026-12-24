@@ -24,6 +24,7 @@ struct RootView: View {
             TabView(selection: $tab) {
                 Tab("Voices", systemImage: "person.wave.2", value: "voices") { VoicesView() }
                 Tab("Speak", systemImage: "text.bubble", value: "speak") { SpeakView() }
+                Tab("History", systemImage: "clock", value: "history") { HistoryView() }
                 Tab("Dictate", systemImage: "mic", value: "dictate") { DictateView() }
             }
         }

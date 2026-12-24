@@ -1,6 +1,7 @@
 # VoiceStudio for iPhone
 
-Record a voice, make it speak, and dictate text, using a `VoiceStudio` server on your computer.
+Record, import or design a voice, make it speak, and dictate text, using a `VoiceStudio` server
+on your computer. Rename and delete voices, and play, star, share or delete earlier speech.
 Arabic and English. iOS 18 or later.
 
 ## Run it
