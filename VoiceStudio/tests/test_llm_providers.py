@@ -42,8 +42,8 @@ def test_registry_has_all_providers(lp):
     # 13 cloud + 2 local + custom + openai
     for expected in ("openai", "openrouter", "orcarouter", "groq", "cerebras", "google-ai",
                      "mistral", "cohere", "nvidia", "github-models", "cloudflare",
-                     "huggingface", "sambanova", "siliconflow", "ollama",
-                     "lmstudio", "custom"):
+                     "huggingface", "sambanova", "siliconflow", "hackrouter",
+                     "ollama", "lmstudio", "custom"):
         assert expected in ids, expected
 
 
@@ -61,6 +61,30 @@ def test_orcarouter_provider_contract(lp, monkeypatch):
     assert lp.resolve_api_key(p) == "sk-orca-test"
     assert lp.resolve_base_url(p) == "https://orcarouter.example/v1"
     assert lp.resolve_model(p) == "orcarouter/test-model"
+
+
+def test_hackrouter_provider_contract(lp, monkeypatch):
+    p = lp.get_provider("hackrouter")
+    # Cleared here too: conftest derives the env names it clears from the registry.
+    for name in ("HACKROUTER_KEY", "HACKROUTER_BASE_URL", "HACKROUTER_MODEL"):
+        monkeypatch.delenv(name, raising=False)
+    assert lp.resolve_base_url(p) == "https://api.hackrouter.ai/v1"
+    assert lp.resolve_model(p) == "deepseek-v4.1-flash"
+    assert lp.is_configured(p) is False
+
+    monkeypatch.setenv("HACKROUTER_KEY", "hr-test")
+    monkeypatch.setenv("HACKROUTER_BASE_URL", "https://hackrouter.example/v1")
+    monkeypatch.setenv("HACKROUTER_MODEL", "glm-5.3-flash")
+    assert lp.resolve_api_key(p) == "hr-test"
+    assert lp.resolve_base_url(p) == "https://hackrouter.example/v1"
+    assert lp.resolve_model(p) == "glm-5.3-flash"
+
+
+def test_hackrouter_does_not_displace_another_configured_provider(lp, monkeypatch):
+    monkeypatch.setenv("HACKROUTER_KEY", "hr-test")
+    assert lp.active_provider_id() == "hackrouter"
+    monkeypatch.setenv("SILICONFLOW_API_KEY", "sf-test")
+    assert lp.active_provider_id() == "siliconflow"
 
 
 def test_default_base_url_and_model(lp):

@@ -360,6 +360,7 @@ export const GROUPS = [
           'openai',
           'openrouter',
           'orcarouter',
+          'hackrouter',
           'groq',
           'ollama',
           'gemini',
