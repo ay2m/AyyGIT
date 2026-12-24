@@ -6,6 +6,9 @@ struct DesignVoiceView: View {
     @State private var name = ""
     @State private var language = SpeechLanguage.auto
     @State private var design = VoiceDesign()
+    @State private var descriptionPrompt = ""
+    @State private var isDescribing = false
+    @State private var describeFeedback: String?
     @State private var isSaving = false
     @State private var saveTask: Task<Void, Never>?
     @State private var errorMessage: String?
@@ -22,6 +25,33 @@ struct DesignVoiceView: View {
                     Picker("Language", selection: $language) {
                         ForEach(SpeechLanguage.allCases) { Text($0.title).tag($0) }
                     }
+                }
+
+                Section {
+                    TextField("e.g. warm elderly british narrator", text: $descriptionPrompt, axis: .vertical)
+                        .lineLimit(2...4)
+                    Button {
+                        Task { await parseDescription() }
+                    } label: {
+                        if isDescribing {
+                            HStack {
+                                ProgressView()
+                                Text("Analyzing description…")
+                                    .foregroundStyle(.secondary)
+                            }
+                        } else {
+                            Label("Fill traits from description", systemImage: "wand.and.stars")
+                        }
+                    }
+                    .disabled(isDescribing || descriptionPrompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+
+                    if let describeFeedback {
+                        Text(describeFeedback)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                } header: {
+                    Text("Describe in your own words")
                 }
 
                 Section("Quick presets") {
@@ -122,6 +152,24 @@ struct DesignVoiceView: View {
         Picker(title, selection: selection) {
             // The values are the server's words; the catalog translates what is shown.
             ForEach(options, id: \.self) { Text(LocalizedStringKey($0)).tag($0) }
+        }
+    }
+
+    private func parseDescription() async {
+        guard let client = model.client else { return }
+        isDescribing = true
+        errorMessage = nil
+        defer { isDescribing = false }
+        do {
+            let result = try await client.describeVoice(description: descriptionPrompt)
+            design.apply(described: result)
+            if result.instruct.isEmpty {
+                describeFeedback = String(localized: "Couldn't match traits from that description.")
+            } else {
+                describeFeedback = String(localized: "Applied: \(result.instruct)")
+            }
+        } catch {
+            errorMessage = error.localizedDescription
         }
     }
 

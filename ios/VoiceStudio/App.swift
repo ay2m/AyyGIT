@@ -66,6 +66,7 @@ struct RootView: View {
                 Tab("Speak", systemImage: "text.bubble", value: AppTab.speak) { SpeakView() }
                 Tab("History", systemImage: "clock", value: AppTab.history) { HistoryView() }
                 Tab("Dictate", systemImage: "mic", value: AppTab.dictate) { DictateView() }
+                Tab("Studio", systemImage: "wand.and.stars", value: AppTab.studio) { StudioView() }
             }
         }
     }

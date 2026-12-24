@@ -2,13 +2,18 @@ import Foundation
 import Observation
 import Security
 
-/// Connection settings, shared audio playback, cache, and cross-tab state.
+/// Connection settings, shared audio playback, cache, and cross-tab state for AyyGit.
 @MainActor @Observable
 final class AppModel {
     var address = UserDefaults.standard.string(forKey: Keys.address) ?? ""
     var pin = Keychain.read() ?? ""
+    var backendPreference: BackendPreference = BackendPreference(rawValue: UserDefaults.standard.string(forKey: Keys.backendPreference) ?? "") ?? .auto {
+        didSet { UserDefaults.standard.set(backendPreference.rawValue, forKey: Keys.backendPreference) }
+    }
+
     private(set) var client: APIClient?
     private(set) var voices: [Voice] = []
+    private(set) var effectPresets: [EffectPreset] = EffectPreset.defaults
     private(set) var isConnecting = false
     var errorMessage: String?
 
@@ -34,6 +39,32 @@ final class AppModel {
     }() {
         didSet { UserDefaults.standard.set(draftSpeed, forKey: Keys.speakSpeed) }
     }
+    var draftEffectPreset: String = UserDefaults.standard.string(forKey: Keys.speakEffectPreset) ?? "broadcast" {
+        didSet { UserDefaults.standard.set(draftEffectPreset, forKey: Keys.speakEffectPreset) }
+    }
+    var draftDenoise: Bool = {
+        UserDefaults.standard.object(forKey: Keys.speakDenoise) as? Bool ?? true
+    }() {
+        didSet { UserDefaults.standard.set(draftDenoise, forKey: Keys.speakDenoise) }
+    }
+    var draftPostprocess: Bool = {
+        UserDefaults.standard.object(forKey: Keys.speakPostprocess) as? Bool ?? true
+    }() {
+        didSet { UserDefaults.standard.set(draftPostprocess, forKey: Keys.speakPostprocess) }
+    }
+    var draftPronounce: Bool = {
+        UserDefaults.standard.object(forKey: Keys.speakPronounce) as? Bool ?? true
+    }() {
+        didSet { UserDefaults.standard.set(draftPronounce, forKey: Keys.speakPronounce) }
+    }
+    var draftNumSteps: Int = {
+        let saved = UserDefaults.standard.integer(forKey: Keys.speakNumSteps)
+        return (8...32).contains(saved) ? saved : 16
+    }() {
+        didSet { UserDefaults.standard.set(draftNumSteps, forKey: Keys.speakNumSteps) }
+    }
+    var draftInstruct = ""
+    var draftSeedText = ""
 
     /// Incremented whenever a new take is generated so History refreshes automatically.
     private(set) var historyRefreshToken = 0
@@ -44,6 +75,9 @@ final class AppModel {
     /// Locally kept dictation transcripts so recording again doesn't lose previous text.
     private(set) var dictations: [DictationEntry] = AppModel.loadDictations()
 
+    /// Conversation turns for the Studio AI Voice Chat.
+    var conversationTurns: [ConversationTurn] = []
+
     private var didAutoConnect = false
     private var audioCache: [String: Data] = [:]
     private var audioCacheOrder: [String] = []
@@ -53,6 +87,10 @@ final class AppModel {
         guard let url = client?.baseURL, let host = url.host else { return nil }
         if let port = url.port { return "\(host):\(port)" }
         return host
+    }
+
+    var backend: ServerBackend {
+        client?.backend ?? .voiceStudio
     }
 
     /// Connects with the saved settings once per launch, so Disconnect stays disconnected.
@@ -72,17 +110,53 @@ final class AppModel {
                     pin = parsedPin
                 }
             }
-            let candidate = try APIClient(address: address, pin: pin)
-            voices = try await candidate.voices()
-            client = candidate
-            errorMessage = nil
-            let cleanAddress = candidate.baseURL.absoluteString
-            address = cleanAddress
-            UserDefaults.standard.set(cleanAddress, forKey: Keys.address)
-            Keychain.write(pin)
-            rememberAddress(cleanAddress)
+
+            let candidates: [ServerBackend] = switch backendPreference {
+            case .voiceStudio: [.voiceStudio]
+            case .integrated: [.integrated]
+            case .auto:
+                // If user typed :8000 explicitly, try Integrated first; otherwise VoiceStudio first.
+                address.contains(":8000") ? [.integrated, .voiceStudio] : [.voiceStudio, .integrated]
+            }
+
+            var lastError: Error?
+            for kind in candidates {
+                do {
+                    let candidate = try APIClient(address: address, pin: pin, backend: kind)
+                    let fetchedVoices = try await candidate.voices()
+                    voices = fetchedVoices
+                    client = candidate
+                    errorMessage = nil
+                    let cleanAddress = candidate.baseURL.absoluteString
+                    address = cleanAddress
+                    UserDefaults.standard.set(cleanAddress, forKey: Keys.address)
+                    Keychain.write(pin)
+                    rememberAddress(cleanAddress)
+                    await loadCapabilities(for: candidate)
+                    return
+                } catch APIError.wrongPIN {
+                    throw APIError.wrongPIN
+                } catch APIError.badAddress {
+                    throw APIError.badAddress
+                } catch {
+                    lastError = error
+                }
+            }
+            if let lastError { throw lastError }
         } catch {
             errorMessage = error.localizedDescription
+        }
+    }
+
+    private func loadCapabilities(for client: APIClient) async {
+        guard client.backend == .voiceStudio else {
+            effectPresets = []
+            return
+        }
+        if let remote = try? await client.effectPresets(), !remote.isEmpty {
+            effectPresets = remote
+        } else {
+            effectPresets = EffectPreset.defaults
         }
     }
 
@@ -101,6 +175,7 @@ final class AppModel {
         clearAudioCache()
         client = nil
         voices = []
+        conversationTurns = []
         errorMessage = nil
     }
 
@@ -113,6 +188,19 @@ final class AppModel {
 
     func noteTakeGenerated() {
         historyRefreshToken += 1
+    }
+
+    var currentGenerationOptions: GenerationOptions {
+        GenerationOptions(
+            speed: draftSpeed,
+            effectPreset: draftEffectPreset,
+            denoise: draftDenoise,
+            postprocess: draftPostprocess,
+            pronounce: draftPronounce,
+            numSteps: draftNumSteps,
+            instruct: draftInstruct,
+            seed: Int(draftSeedText.asciiDigits.trimmingCharacters(in: .whitespacesAndNewlines))
+        )
     }
 
     // MARK: - Audio Cache
@@ -203,9 +291,15 @@ final class AppModel {
     private enum Keys {
         static let address = "address"
         static let tab = "tab"
+        static let backendPreference = "backendPreference"
         static let speakVoiceID = "speak.voiceID"
         static let speakLanguage = "speak.language"
         static let speakSpeed = "speak.speed"
+        static let speakEffectPreset = "speak.effectPreset"
+        static let speakDenoise = "speak.denoise"
+        static let speakPostprocess = "speak.postprocess"
+        static let speakPronounce = "speak.pronounce"
+        static let speakNumSteps = "speak.numSteps"
         static let recentAddresses = "recentAddresses"
         static let dictations = "dictations"
     }

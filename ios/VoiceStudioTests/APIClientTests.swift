@@ -276,9 +276,122 @@ struct APIClientTests {
     @Test func voiceKindHelpersDistinguishDesignedAndCloned() {
         let designed = Voice(id: "1", name: "A", language: "English", kind: "design")
         let cloned = Voice(id: "2", name: "B", language: "Arabic", kind: "clone")
+        let merged = Voice(id: "3", name: "C", language: "ar", kind: "merged")
         #expect(designed.isDesigned)
         #expect(!cloned.isDesigned)
+        #expect(merged.isMerged)
         #expect(designed.kindSymbol == "slider.horizontal.3")
         #expect(cloned.kindSymbol == "waveform")
+        #expect(merged.kindSymbol == "arrow.triangle.merge")
+    }
+
+    @Test func generateSendsStudioOptionsWhenProvided() async throws {
+        let options = GenerationOptions(
+            speed: 1.25,
+            effectPreset: "podcast",
+            denoise: false,
+            postprocess: true,
+            pronounce: true,
+            numSteps: 24,
+            instruct: "warm narrator",
+            seed: 42
+        )
+        _ = try await client(json: "RIFF").generate(
+            text: "Hello",
+            voiceID: "v1",
+            language: "English",
+            options: options
+        )
+        #expect(StubProtocol.lastBody.contains("name=\"effect_preset\"\r\n\r\npodcast"))
+        #expect(StubProtocol.lastBody.contains("name=\"denoise\"\r\n\r\nfalse"))
+        #expect(StubProtocol.lastBody.contains("name=\"num_step\"\r\n\r\n24"))
+        #expect(StubProtocol.lastBody.contains("name=\"instruct\"\r\n\r\nwarm narrator"))
+        #expect(StubProtocol.lastBody.contains("name=\"seed\"\r\n\r\n42"))
+    }
+
+    @Test func integratedBackendListsAndSynthesizesVoices() async throws {
+        StubProtocol.handler = { _ in
+            (200, Data(#"{"total":1,"voices":[{"id":"m1","name":"Layla","language":"ar","voice_type":"merged","quality_score":92.5}]}"#.utf8))
+        }
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [StubProtocol.self]
+        let api = try APIClient(address: "192.168.1.5", pin: "", backend: .integrated, session: URLSession(configuration: cfg))
+        #expect(api.baseURL.absoluteString == "http://192.168.1.5:8000")
+
+        let voices = try await api.voices()
+        #expect(voices.count == 1)
+        #expect(voices.first?.isMerged == true)
+        #expect(voices.first?.qualityScore == 92.5)
+        #expect(StubProtocol.last?.url?.path == "/voices")
+
+        StubProtocol.handler = { _ in (200, Data("RIFF".utf8)) }
+        let wav = try await api.generate(text: "مرحبا", voiceID: "m1", language: "Arabic")
+        #expect(wav == Data("RIFF".utf8))
+        #expect(StubProtocol.last?.url?.path == "/synthesis/voice")
+        #expect(StubProtocol.last?.url?.query?.contains("voice_id=m1") == true)
+    }
+
+    @Test func integratedBackendMergesVoicesAndRunsConversation() async throws {
+        StubProtocol.handler = { _ in (200, Data("{}".utf8)) }
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.protocolClasses = [StubProtocol.self]
+        let api = try APIClient(address: "192.168.1.5:8000", pin: "", backend: .integrated, session: URLSession(configuration: cfg))
+
+        try await api.mergeVoices(voiceIDs: ["v1", "v2"], weights: [0.6, 0.4], name: "Hybrid", language: "Arabic")
+        #expect(StubProtocol.last?.httpMethod == "POST")
+        #expect(StubProtocol.last?.url?.path == "/voices/merge")
+        #expect(StubProtocol.last?.url?.query?.contains("name=Hybrid") == true)
+
+        StubProtocol.handler = { _ in
+            (200, Data(#"{"user_input":"مرحبا","intent":"greeting","bot_response":"أهلاً بك!","duration":1.2}"#.utf8))
+        }
+        let reply = try await api.conversation(audio: Data("WAV".utf8), language: .arabic)
+        #expect(reply.userInput == "مرحبا")
+        #expect(reply.botResponse == "أهلاً بك!")
+        #expect(reply.intent == "greeting")
+    }
+
+    @Test func studioToolsDecodeArchetypesPronunciationWatermarkAndSysInfo() async throws {
+        let archJSON = #"{"total":1,"items":[{"id":"a1","name":"Narrator","icon":"🎙️","instruct":"male, low pitch","language":"English","featured":true}]}"#
+        let archetypes = try await client(json: archJSON).archetypes(featuredOnly: true)
+        #expect(archetypes.first?.id == "a1")
+        #expect(StubProtocol.last?.url?.path == "/archetypes")
+
+        let pronJSON = #"[{"id":"p1","term":"AyyGit","replacement":"Eye Git","type":"respelling","language":"*","enabled":1}]"#
+        let rules = try await client(json: pronJSON).pronunciationEntries()
+        #expect(rules.first?.term == "AyyGit")
+        #expect(rules.first?.enabled == true)
+
+        let wmJSON = #"{"is_watermarked":true,"confidence":0.94,"is_omnivoice":true,"source":"VoiceStudio","message_bits":"1010"}"#
+        let wm = try await client(json: wmJSON).detectWatermark(audio: Data("WAV".utf8))
+        #expect(wm.isWatermarked)
+        #expect(wm.confidence == 0.94)
+
+        let sysJSON = #"{"cpu":18.5,"ram":12.4,"total_ram":32.0,"vram":4.2,"gpu_active":true}"#
+        let info = try await client(json: sysJSON).sysInfo()
+        #expect(info.gpuActive)
+        #expect(info.totalRAM == 32.0)
+    }
+
+    @Test func voiceDesignAppliesDescribedTraits() {
+        var design = VoiceDesign()
+        let described = DescribedVoice(
+            attrs: ["Gender": "female", "Age": "elderly", "Pitch": "low pitch", "EnglishAccent": "british accent"],
+            instruct: "female, elderly, low pitch, british accent",
+            unmatched: []
+        )
+        design.apply(described: described)
+        #expect(design.gender == "female")
+        #expect(design.age == "elderly")
+        #expect(design.pitch == "low pitch")
+        #expect(design.accent == "british accent")
+    }
+
+    @Test func audioBlenderProducesValidNormalizedWAV() throws {
+        let wavA = AudioBlender.encodePCM16WAV(samples: Array(repeating: 0.4, count: 1200), sampleRate: 24_000)
+        let wavB = AudioBlender.encodePCM16WAV(samples: Array(repeating: 0.2, count: 1600), sampleRate: 24_000)
+        let blended = try AudioBlender.blendWAV(clips: [(wavA, 0.5), (wavB, 0.5)], sampleRate: 24_000)
+        #expect(blended.prefix(4) == Data("RIFF".utf8))
+        #expect(blended.count > 44)
     }
 }

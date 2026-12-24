@@ -13,6 +13,7 @@ struct DictateView: View {
 
     @Environment(AppModel.self) private var model
     @State private var recorder = Recorder()
+    @State private var language = SpeechLanguage.auto
     @State private var transcript = ""
     @State private var isTranscribing = false
     @State private var transcribeTask: Task<Void, Never>?
@@ -34,6 +35,12 @@ struct DictateView: View {
         NavigationStack {
             Form {
                 Section {
+                    if model.backend == .integrated {
+                        Picker("Language", selection: $language) {
+                            ForEach(SpeechLanguage.allCases) { Text($0.title).tag($0) }
+                        }
+                    }
+
                     RecordButton(recorder: recorder)
                         .disabled(isTranscribing)
                     Button("Choose an audio file", systemImage: "folder") {
@@ -226,7 +233,11 @@ struct DictateView: View {
             transcribeTask = nil
         }
         do {
-            let result = try await client.transcribe(audio: source.data, fileExtension: source.fileExtension)
+            let result = try await client.transcribe(
+                audio: source.data,
+                fileExtension: source.fileExtension,
+                language: language
+            )
             try Task.checkCancellation()
             transcript = result
             model.recordDictation(result)

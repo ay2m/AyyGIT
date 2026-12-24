@@ -8,6 +8,7 @@ struct HistoryView: View {
     @State private var loadingID: String?
     @State private var errorMessage: String?
     @State private var deleting: Take?
+    @State private var confirmingClearAll = false
     @State private var starredOnly = false
     @State private var voiceFilterID: String?
     @State private var search = ""
@@ -21,10 +22,6 @@ struct HistoryView: View {
             if let voice = voiceName(for: take), voice.localizedStandardContains(search) { return true }
             return false
         }
-    }
-
-    private var hasActiveFilters: Bool {
-        starredOnly || voiceFilterID != nil || !search.isEmpty
     }
 
     var body: some View {
@@ -65,6 +62,12 @@ struct HistoryView: View {
                     }
 
                     Toggle("Starred only", systemImage: starredOnly ? "star.fill" : "star", isOn: $starredOnly)
+
+                    if !takes.isEmpty, model.backend == .voiceStudio {
+                        Button("Clear all", systemImage: "trash") {
+                            confirmingClearAll = true
+                        }
+                    }
                 }
             }
             .refreshable { await load() }
@@ -76,6 +79,11 @@ struct HistoryView: View {
                                 isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                                 titleVisibility: .visible, presenting: deleting) { take in
                 Button("Delete", role: .destructive) { Task { await delete(take) } }
+            }
+            .confirmationDialog("Clear all history recordings from your computer?",
+                                isPresented: $confirmingClearAll,
+                                titleVisibility: .visible) {
+                Button("Clear all", role: .destructive) { Task { await clearAll() } }
             }
         }
     }
@@ -151,7 +159,7 @@ struct HistoryView: View {
                 Task { await toggleStar(take) }
             }
             if let client = model.client, let path = take.audioPath {
-                ShareLink(item: RemoteTake(client: client, path: path), preview: SharePreview(take.text ?? "VoiceStudio"))
+                ShareLink(item: RemoteTake(client: client, path: path), preview: SharePreview(take.text ?? "AyyGit"))
             }
             Divider()
             Button("Delete", systemImage: "trash", role: .destructive) {
@@ -217,6 +225,15 @@ struct HistoryView: View {
         }
     }
 
+    private func clearAll() async {
+        guard let client = model.client else { return }
+        model.player.stop()
+        await attempt {
+            try await client.clearHistory()
+            takes.removeAll()
+        }
+    }
+
     private func attempt(_ work: () async throws -> Void) async {
         do {
             try await work()
@@ -234,6 +251,6 @@ private struct RemoteTake: Transferable {
 
     static var transferRepresentation: some TransferRepresentation {
         DataRepresentation(exportedContentType: .wav) { try await $0.client.takeAudio(path: $0.path) }
-            .suggestedFileName("VoiceStudio.wav")
+            .suggestedFileName("AyyGit.wav")
     }
 }

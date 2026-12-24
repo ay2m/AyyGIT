@@ -25,7 +25,7 @@ targets:
     info:
       path: Info.plist
       properties:
-        CFBundleDisplayName: VoiceStudio
+        CFBundleDisplayName: AyyGit
         CFBundleLocalizations: [en, ar]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
@@ -41,7 +41,7 @@ targets:
           - UIInterfaceOrientationLandscapeRight
         ITSAppUsesNonExemptEncryption: false
         NSMicrophoneUsageDescription: Record your voice to create a voice or dictate text.
-        NSLocalNetworkUsageDescription: Connect to the VoiceStudio server on your computer.
+        NSLocalNetworkUsageDescription: Connect to the AyyGit server on your computer.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
   VoiceStudioTests:

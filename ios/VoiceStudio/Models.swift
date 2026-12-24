@@ -1,44 +1,188 @@
 import Foundation
 
-/// Top-level tabs in the app.
+/// Top-level tabs in AyyGit.
 enum AppTab: String, CaseIterable, Hashable, Sendable {
     case voices
     case speak
     case history
     case dictate
+    case studio
 }
 
-/// A voice saved on the server (a "profile" in VoiceStudio's API).
-struct Voice: Codable, Identifiable, Equatable, Hashable, Sendable {
-    let id: String
-    let name: String
-    let language: String?
-    let kind: String?
+/// Which backend server the app is talking to.
+enum ServerBackend: String, CaseIterable, Identifiable, Codable, Sendable {
+    case voiceStudio
+    case integrated
 
-    var isDesigned: Bool { kind?.lowercased() == "design" }
+    var id: String { rawValue }
 
-    var kindTitle: String {
-        isDesigned ? String(localized: "Designed") : String(localized: "Cloned")
+    var title: String {
+        switch self {
+        case .voiceStudio: String(localized: "VoiceStudio Server")
+        case .integrated: String(localized: "Integrated AI Server")
+        }
     }
 
-    var kindSymbol: String {
-        isDesigned ? "slider.horizontal.3" : "waveform"
+    var shortTitle: String {
+        switch self {
+        case .voiceStudio: "VoiceStudio"
+        case .integrated: "Integrated"
+        }
+    }
+
+    var defaultPort: Int {
+        switch self {
+        case .voiceStudio: 3901
+        case .integrated: 8000
+        }
     }
 }
 
-/// The languages the app offers. The raw value is what the server expects.
-enum SpeechLanguage: String, CaseIterable, Identifiable, Sendable {
-    case auto = "Auto"
-    case arabic = "Arabic"
-    case english = "English"
+/// Connection preference in ConnectView (auto-detect or force a specific backend).
+enum BackendPreference: String, CaseIterable, Identifiable, Sendable {
+    case auto
+    case voiceStudio
+    case integrated
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
         case .auto: String(localized: "Automatic")
+        case .voiceStudio: String(localized: "VoiceStudio (:3901)")
+        case .integrated: String(localized: "Integrated (:8000)")
+        }
+    }
+}
+
+/// A voice saved on either server (a "profile" in VoiceStudio or a "voice model" in Integrated).
+struct Voice: Codable, Identifiable, Equatable, Hashable, Sendable {
+    let id: String
+    let name: String
+    let language: String?
+    let kind: String?
+    let description: String?
+    let qualityScore: Double?
+    let duration: Double?
+
+    init(
+        id: String,
+        name: String,
+        language: String?,
+        kind: String?,
+        description: String? = nil,
+        qualityScore: Double? = nil,
+        duration: Double? = nil
+    ) {
+        self.id = id
+        self.name = name
+        self.language = language
+        self.kind = kind
+        self.description = description
+        self.qualityScore = qualityScore
+        self.duration = duration
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, name, language, kind, description, duration
+        case qualityScore = "quality_score"
+        case voiceType = "voice_type"
+    }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        id = try values.decode(String.self, forKey: .id)
+        name = try values.decode(String.self, forKey: .name)
+        language = try values.decodeIfPresent(String.self, forKey: .language)
+        kind = try values.decodeIfPresent(String.self, forKey: .kind)
+            ?? values.decodeIfPresent(String.self, forKey: .voiceType)
+        description = try values.decodeIfPresent(String.self, forKey: .description)
+        qualityScore = try values.decodeIfPresent(Double.self, forKey: .qualityScore)
+        duration = try values.decodeIfPresent(Double.self, forKey: .duration)
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(id, forKey: .id)
+        try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(language, forKey: .language)
+        try container.encodeIfPresent(kind, forKey: .kind)
+        try container.encodeIfPresent(description, forKey: .description)
+        try container.encodeIfPresent(qualityScore, forKey: .qualityScore)
+        try container.encodeIfPresent(duration, forKey: .duration)
+    }
+
+    var isDesigned: Bool { kind?.lowercased() == "design" }
+    var isMerged: Bool { kind?.lowercased() == "merged" }
+
+    var kindTitle: String {
+        if isDesigned { return String(localized: "Designed") }
+        if isMerged { return String(localized: "Merged") }
+        return String(localized: "Cloned")
+    }
+
+    var kindSymbol: String {
+        if isDesigned { return "slider.horizontal.3" }
+        if isMerged { return "arrow.triangle.merge" }
+        return "waveform"
+    }
+
+    var displayLanguage: String? {
+        guard let language, !language.isEmpty else { return nil }
+        return SpeechLanguage.fromServerCode(language)?.title ?? language
+    }
+}
+
+/// The languages AyyGit offers across both servers.
+enum SpeechLanguage: String, CaseIterable, Identifiable, Sendable {
+    case auto = "Auto"
+    case arabic = "Arabic"
+    case english = "English"
+    case french = "French"
+    case spanish = "Spanish"
+
+    var id: String { rawValue }
+
+    /// Short ISO code used by VoiceStudio-Integrated and pronunciation rules.
+    var isoCode: String {
+        switch self {
+        case .auto: "ar"
+        case .arabic: "ar"
+        case .english: "en"
+        case .french: "fr"
+        case .spanish: "es"
+        }
+    }
+
+    var pronunciationScope: String {
+        switch self {
+        case .auto: "*"
+        case .arabic: "ar"
+        case .english: "en"
+        case .french: "fr"
+        case .spanish: "es"
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .auto: String(localized: "Automatic")
         case .arabic: String(localized: "Arabic")
         case .english: String(localized: "English")
+        case .french: String(localized: "French")
+        case .spanish: String(localized: "Spanish")
+        }
+    }
+
+    static func fromServerCode(_ code: String) -> SpeechLanguage? {
+        if let exact = SpeechLanguage(rawValue: code) { return exact }
+        switch code.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+        case "ar", "arabic": return .arabic
+        case "en", "english": return .english
+        case "fr", "french": return .french
+        case "es", "spanish": return .spanish
+        case "auto", "*": return .auto
+        default: return nil
         }
     }
 
@@ -47,10 +191,42 @@ enum SpeechLanguage: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .arabic:
             "مرحباً، هذا تسجيل تجريبي لصوتي بوضوح وهدوء. أقرأ هذه الجمل بنبرة طبيعية ومتوازنة حتى يتمكن التطبيق من التقاط تفاصيل الصوت بدقة."
+        case .french:
+            "Bonjour, ceci est un échantillon clair de ma voix naturelle. Je lis ces phrases à un rythme calme et régulier dans une pièce silencieuse."
+        case .spanish:
+            "Hola, esta es una muestra clara de mi voz natural. Leo estas frases a un ritmo tranquilo y constante en una habitación silenciosa."
         case .english, .auto:
             "Hello, this is a clear sample of my natural speaking voice. I am reading these sentences at a relaxed, steady pace in a quiet room."
         }
     }
+}
+
+/// Studio controls passed to `/generate`.
+struct GenerationOptions: Equatable, Sendable {
+    var speed: Double = 1.0
+    var effectPreset: String = "broadcast"
+    var denoise: Bool = true
+    var postprocess: Bool = true
+    var pronounce: Bool = true
+    var numSteps: Int = 16
+    var instruct: String = ""
+    var seed: Int? = nil
+}
+
+/// DSP mastering preset returned by `/engines/effects/presets`.
+struct EffectPreset: Codable, Identifiable, Equatable, Hashable, Sendable {
+    let id: String
+    let label: String
+    let icon: String?
+    let description: String?
+
+    static let defaults: [EffectPreset] = [
+        EffectPreset(id: "broadcast", label: "Broadcast", icon: "📻", description: "Warm, compressed, radio-ready."),
+        EffectPreset(id: "podcast", label: "Podcast", icon: "🎙️", description: "Close-mic, intimate, punchy."),
+        EffectPreset(id: "cinematic", label: "Cinematic", icon: "🎬", description: "Spacious subtle reverb and polish."),
+        EffectPreset(id: "warm", label: "Warm", icon: "☀️", description: "Cozy boosted low-mids."),
+        EffectPreset(id: "raw", label: "Raw", icon: "🔇", description: "Unprocessed engine output."),
+    ]
 }
 
 /// One earlier generation kept by the server.
@@ -92,6 +268,169 @@ struct DictationEntry: Codable, Identifiable, Equatable, Sendable {
     init(id: UUID = UUID(), text: String, createdAt: Date = Date()) {
         self.id = id
         self.text = text
+        self.createdAt = createdAt
+    }
+}
+
+/// An entry in VoiceStudio's built-in archetype voice gallery.
+struct Archetype: Decodable, Identifiable, Equatable, Hashable, Sendable {
+    let id: String
+    let name: String
+    let icon: String?
+    let instruct: String?
+    let language: String?
+    let useCase: String?
+    let featured: Bool?
+
+    private enum CodingKeys: String, CodingKey {
+        case id, name, icon, instruct, language, featured
+        case useCase = "use_case"
+    }
+}
+
+/// Response from `/design/describe` turning natural language into structured voice traits.
+struct DescribedVoice: Decodable, Equatable, Sendable {
+    let attrs: [String: String]
+    let instruct: String
+    let unmatched: [String]?
+}
+
+/// Custom pronunciation rule stored on the server (`/pronunciation`).
+struct PronunciationEntry: Codable, Identifiable, Equatable, Sendable {
+    enum RuleType: String, CaseIterable, Identifiable, Codable, Sendable {
+        case respelling
+        case ipa
+        case cmu
+
+        var id: String { rawValue }
+
+        var title: String {
+            switch self {
+            case .respelling: String(localized: "Respelling")
+            case .ipa: "IPA"
+            case .cmu: "CMU"
+            }
+        }
+    }
+
+    let id: String
+    var term: String
+    var replacement: String
+    var type: String
+    var language: String
+    var enabled: Bool
+
+    init(id: String = "", term: String, replacement: String, type: String = "respelling", language: String = "*", enabled: Bool = true) {
+        self.id = id
+        self.term = term
+        self.replacement = replacement
+        self.type = type
+        self.language = language
+        self.enabled = enabled
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, term, replacement, type, language, enabled
+    }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        id = try values.decodeIfPresent(String.self, forKey: .id) ?? UUID().uuidString
+        term = try values.decode(String.self, forKey: .term)
+        replacement = try values.decodeIfPresent(String.self, forKey: .replacement) ?? ""
+        type = try values.decodeIfPresent(String.self, forKey: .type) ?? "respelling"
+        language = try values.decodeIfPresent(String.self, forKey: .language) ?? "*"
+        if let boolVal = try? values.decode(Bool.self, forKey: .enabled) {
+            enabled = boolVal
+        } else {
+            enabled = ((try? values.decode(Int.self, forKey: .enabled)) ?? 1) != 0
+        }
+    }
+}
+
+/// AudioSeal watermark analysis result (`/watermark/detect`).
+struct WatermarkResult: Decodable, Equatable, Sendable {
+    let isWatermarked: Bool
+    let confidence: Double
+    let isOmniVoice: Bool
+    let source: String?
+    let messageBits: String?
+    let error: String?
+
+    private enum CodingKeys: String, CodingKey {
+        case confidence, source, error
+        case isWatermarked = "is_watermarked"
+        case isOmniVoice = "is_omnivoice"
+        case messageBits = "message_bits"
+    }
+}
+
+/// Live server resource snapshot (`/sysinfo`).
+struct ServerSysInfo: Decodable, Equatable, Sendable {
+    let cpu: Double
+    let ram: Double
+    let totalRAM: Double
+    let vram: Double
+    let gpuActive: Bool
+
+    private enum CodingKeys: String, CodingKey {
+        case cpu, ram, vram
+        case totalRAM = "total_ram"
+        case gpuActive = "gpu_active"
+    }
+}
+
+/// Integrated server stats snapshot (`/stats`).
+struct IntegratedStats: Decodable, Equatable, Sendable {
+    let modelsLoaded: Bool
+    let qualityMode: String?
+    let sampleRate: Int?
+    let supportedLanguages: Int?
+
+    private enum CodingKeys: String, CodingKey {
+        case modelsLoaded = "models_loaded"
+        case qualityMode = "quality_mode"
+        case sampleRate = "sample_rate"
+        case supportedLanguages = "supported_languages"
+    }
+}
+
+/// Integrated server `/conversation` response.
+struct ConversationReply: Decodable, Equatable, Sendable {
+    let userInput: String
+    let intent: String?
+    let botResponse: String
+    let duration: Double?
+
+    private enum CodingKeys: String, CodingKey {
+        case intent, duration
+        case userInput = "user_input"
+        case botResponse = "bot_response"
+    }
+}
+
+/// One exchange in the AI Voice Conversation screen.
+struct ConversationTurn: Identifiable, Equatable, Sendable {
+    let id: UUID
+    let userText: String
+    let botText: String
+    let intent: String?
+    let audio: Data?
+    let createdAt: Date
+
+    init(
+        id: UUID = UUID(),
+        userText: String,
+        botText: String,
+        intent: String? = nil,
+        audio: Data? = nil,
+        createdAt: Date = Date()
+    ) {
+        self.id = id
+        self.userText = userText
+        self.botText = botText
+        self.intent = intent
+        self.audio = audio
         self.createdAt = createdAt
     }
 }
@@ -155,6 +494,14 @@ struct VoiceDesign: Equatable, Sendable {
     var instruct: String { selectedTraits.joined(separator: ", ") }
     var states: [String: String] {
         ["Gender": gender, "Age": age, "Pitch": pitch, "Style": style, "EnglishAccent": accent, "ChineseDialect": Self.auto]
+    }
+
+    mutating func apply(described: DescribedVoice) {
+        if let value = described.attrs["Gender"], Self.genders.contains(value) { gender = value }
+        if let value = described.attrs["Age"], Self.ages.contains(value) { age = value }
+        if let value = described.attrs["Pitch"], Self.pitches.contains(value) { pitch = value }
+        if let value = described.attrs["Style"], Self.styles.contains(value) { style = value }
+        if let value = described.attrs["EnglishAccent"], Self.accents.contains(value) { accent = value }
     }
 
     static func random() -> VoiceDesign {

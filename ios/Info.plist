@@ -33,7 +33,7 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Connect to the VoiceStudio server on your computer.</string>
+	<string>Connect to the AyyGit server on your computer.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Record your voice to create a voice or dictate text.</string>
 	<key>NSViewGestureRecognizerIsExclusive</key>

@@ -18,9 +18,9 @@ struct ConnectView: View {
                             .font(.system(size: 40))
                             .foregroundStyle(.tint)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("VoiceStudio")
+                            Text("AyyGit")
                                 .font(.headline)
-                            Text("Control your studio voices, speech, and dictation over Wi-Fi.")
+                            Text("Voice cloning, synthesis, dictation, vocal cleaning, and AI conversation over Wi-Fi.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -31,6 +31,11 @@ struct ConnectView: View {
                 Section {
                     addressField
                     pinField
+                    Picker("Server type", selection: $model.backendPreference) {
+                        ForEach(BackendPreference.allCases) { option in
+                            Text(option.title).tag(option)
+                        }
+                    }
                     Button("Paste share link", systemImage: "doc.on.clipboard") {
                         pasteShareLink()
                     }
@@ -42,7 +47,7 @@ struct ConnectView: View {
                 } header: {
                     Text("Your computer")
                 } footer: {
-                    Text("On your computer, open VoiceStudio and turn on “Share on your network”. Enter the address and PIN it shows. Both devices need the same Wi-Fi.")
+                    Text("Connect to either a VoiceStudio server (:3901) or a VoiceStudio-Integrated server (:8000) on the same Wi-Fi.")
                 }
 
                 Section {
@@ -90,7 +95,7 @@ struct ConnectView: View {
                     }
                 }
             }
-            .navigationTitle("VoiceStudio")
+            .navigationTitle("AyyGit")
         }
     }
 

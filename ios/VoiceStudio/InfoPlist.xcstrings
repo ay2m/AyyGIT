@@ -3,24 +3,34 @@
   "strings" : {
     "CFBundleDisplayName" : {
       "comment" : "Bundle display name",
-      "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AyyGit"
+          }
+        },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "VoiceStudio"
+            "state" : "translated",
+            "value" : "AyyGit"
           }
         }
       }
     },
     "CFBundleName" : {
       "comment" : "Bundle name",
-      "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AyyGit"
+          }
+        },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "VoiceStudio"
+            "state" : "translated",
+            "value" : "AyyGit"
           }
         }
       }
@@ -31,13 +41,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "للاتصال بخادم VoiceStudio على حاسوبك."
+            "value" : "للاتصال بخادم AyyGit على حاسوبك."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connect to the VoiceStudio server on your computer."
+            "value" : "Connect to the AyyGit server on your computer."
           }
         }
       }

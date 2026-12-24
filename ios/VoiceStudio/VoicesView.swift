@@ -7,6 +7,7 @@ struct VoicesView: View {
         case all
         case cloned
         case designed
+        case merged
 
         var id: String { rawValue }
 
@@ -15,6 +16,7 @@ struct VoicesView: View {
             case .all: String(localized: "All voices")
             case .cloned: String(localized: "Cloned")
             case .designed: String(localized: "Designed")
+            case .merged: String(localized: "Merged")
             }
         }
     }
@@ -24,6 +26,8 @@ struct VoicesView: View {
     @State private var playError: String?
     @State private var addingVoice = false
     @State private var designingVoice = false
+    @State private var browsingGallery = false
+    @State private var mergingVoices = false
     @State private var search = ""
     @State private var kindFilter: KindFilter = .all
     @State private var renaming: Voice?
@@ -34,16 +38,16 @@ struct VoicesView: View {
         model.voices.filter { voice in
             let matchesKind: Bool = switch kindFilter {
             case .all: true
-            case .cloned: !voice.isDesigned
+            case .cloned: !voice.isDesigned && !voice.isMerged
             case .designed: voice.isDesigned
+            case .merged: voice.isMerged
             }
             guard matchesKind else { return false }
             guard !search.isEmpty else { return true }
             if voice.name.localizedStandardContains(search) { return true }
-            if let lang = voice.language {
-                let localized = SpeechLanguage(rawValue: lang)?.title ?? lang
-                return lang.localizedStandardContains(search) || localized.localizedStandardContains(search)
-            }
+            if let desc = voice.description, desc.localizedStandardContains(search) { return true }
+            if let lang = voice.displayLanguage, lang.localizedStandardContains(search) { return true }
+            if let rawLang = voice.language, rawLang.localizedStandardContains(search) { return true }
             return false
         }
     }
@@ -59,7 +63,7 @@ struct VoicesView: View {
             .overlay {
                 if model.voices.isEmpty, model.errorMessage == nil {
                     ContentUnavailableView("No voices yet", systemImage: "person.wave.2",
-                                           description: Text("Tap + to record your first voice."))
+                                           description: Text("Tap + to record, design, or browse your first voice."))
                 } else if shown.isEmpty, model.errorMessage == nil {
                     ContentUnavailableView.search(text: search)
                 }
@@ -87,7 +91,7 @@ struct VoicesView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Menu {
                         if let host = model.connectedHost {
-                            Label(host, systemImage: "desktopcomputer")
+                            Label("\(host) (\(model.backend.shortTitle))", systemImage: "desktopcomputer")
                         }
                         Button("Refresh", systemImage: "arrow.clockwise") {
                             Task { await model.refresh() }
@@ -116,12 +120,20 @@ struct VoicesView: View {
                     }
                     Menu("New voice", systemImage: "plus") {
                         Button("Record or import", systemImage: "mic") { addingVoice = true }
-                        Button("Design a voice", systemImage: "slider.horizontal.3") { designingVoice = true }
+                        if model.backend == .voiceStudio {
+                            Button("Design a voice", systemImage: "slider.horizontal.3") { designingVoice = true }
+                            Button("Voice gallery", systemImage: "sparkles") { browsingGallery = true }
+                        }
+                        if model.voices.count >= 2 {
+                            Button("Merge voices", systemImage: "arrow.triangle.merge") { mergingVoices = true }
+                        }
                     }
                 }
             }
             .sheet(isPresented: $addingVoice) { NewVoiceView() }
             .sheet(isPresented: $designingVoice) { DesignVoiceView() }
+            .sheet(isPresented: $browsingGallery) { ArchetypeGalleryView() }
+            .sheet(isPresented: $mergingVoices) { MergeVoicesView() }
         }
     }
 
@@ -148,11 +160,16 @@ struct VoicesView: View {
                             .foregroundStyle(Color.primary)
                             .fontWeight(isPlaying ? .semibold : .regular)
                         HStack(spacing: 6) {
-                            if let language = voice.language {
-                                Text(SpeechLanguage(rawValue: language)?.title ?? language)
+                            if let language = voice.displayLanguage {
+                                Text(language)
+                                Text(verbatim: "•")
                             }
-                            Text(verbatim: "•")
                             Text(voice.kindTitle)
+                            if let score = voice.qualityScore {
+                                Text(verbatim: "•")
+                                Text("\(Int(score))%")
+                                    .monospacedDigit()
+                            }
                         }
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -186,9 +203,11 @@ struct VoicesView: View {
         }
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button("Delete", systemImage: "trash") { deleting = voice }.tint(.red)
-            Button("Rename", systemImage: "pencil") {
-                newName = voice.name
-                renaming = voice
+            if model.backend == .voiceStudio {
+                Button("Rename", systemImage: "pencil") {
+                    newName = voice.name
+                    renaming = voice
+                }
             }
         }
         .contextMenu {
@@ -205,9 +224,11 @@ struct VoicesView: View {
                 )
             }
             Divider()
-            Button("Rename", systemImage: "pencil") {
-                newName = voice.name
-                renaming = voice
+            if model.backend == .voiceStudio {
+                Button("Rename", systemImage: "pencil") {
+                    newName = voice.name
+                    renaming = voice
+                }
             }
             Button("Delete", systemImage: "trash", role: .destructive) {
                 deleting = voice

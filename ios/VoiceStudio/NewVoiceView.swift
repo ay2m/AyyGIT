@@ -8,6 +8,7 @@ struct NewVoiceView: View {
         let fileExtension: String
         let seconds: TimeInterval
         var fileName: String?
+        var isCleaned = false
     }
 
     /// Far more than a reference clip needs; stops a whole album being loaded into memory.
@@ -23,14 +24,16 @@ struct NewVoiceView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var recorder = Recorder()
     @State private var name = ""
+    @State private var description = ""
     @State private var language = SpeechLanguage.arabic
     @State private var hasPermission = false
     @State private var isSaving = false
+    @State private var isCleaning = false
     @State private var saveError: String?
     @State private var imported: Clip?
     @State private var importing = false
 
-    /// The imported file if there is one, otherwise what was just recorded.
+    /// The imported or cleaned clip if there is one, otherwise what was just recorded.
     private var clip: Clip? {
         imported ?? recorder.recording.map { Clip(data: $0, fileExtension: "wav", seconds: recorder.seconds) }
     }
@@ -48,7 +51,7 @@ struct NewVoiceView: View {
     private var canSave: Bool {
         !name.trimmingCharacters(in: .whitespaces).isEmpty
             && (clip?.seconds ?? 0) >= Self.minimumSeconds && !recorder.isRecording
-            && hasPermission && !isSaving
+            && hasPermission && !isSaving && !isCleaning
     }
 
     var body: some View {
@@ -56,6 +59,9 @@ struct NewVoiceView: View {
             Form {
                 Section {
                     TextField("Name", text: $name)
+                    if model.backend == .integrated {
+                        TextField("Description (optional)", text: $description)
+                    }
                     Picker("Language", selection: $language) {
                         ForEach(SpeechLanguage.allCases) { Text($0.title).tag($0) }
                     }
@@ -75,6 +81,7 @@ struct NewVoiceView: View {
 
                 Section {
                     RecordButton(recorder: recorder)
+                        .disabled(isCleaning)
 
                     if activeSeconds > 0 {
                         VStack(alignment: .leading, spacing: 4) {
@@ -94,7 +101,7 @@ struct NewVoiceView: View {
                     }
 
                     Button("Choose an audio file", systemImage: "folder") { importing = true }
-                        .disabled(recorder.isRecording)
+                        .disabled(recorder.isRecording || isCleaning)
                     if let fileName = imported?.fileName {
                         Text(fileName).foregroundStyle(.secondary)
                     }
@@ -107,9 +114,31 @@ struct NewVoiceView: View {
                         ) { message in
                             saveError = message
                         }
+
+                        if model.backend == .voiceStudio {
+                            Button {
+                                Task { await cleanCurrentClip(clip) }
+                            } label: {
+                                if isCleaning {
+                                    HStack {
+                                        ProgressView()
+                                        Text("Cleaning vocals…")
+                                            .foregroundStyle(.secondary)
+                                    }
+                                } else if clip.isCleaned {
+                                    Label("Vocals cleaned", systemImage: "checkmark.circle.fill")
+                                        .foregroundStyle(.green)
+                                } else {
+                                    Label("Clean audio with AI", systemImage: "sparkles")
+                                }
+                            }
+                            .disabled(isCleaning || clip.isCleaned)
+                        }
+
                         Button("Discard clip", systemImage: "trash", role: .destructive) {
                             discardClip()
                         }
+                        .disabled(isCleaning)
                     }
                 } footer: {
                     if let clip, clip.seconds < Self.minimumSeconds, !recorder.isRecording {
@@ -138,7 +167,7 @@ struct NewVoiceView: View {
                     }
                 }
             }
-            .interactiveDismissDisabled(isSaving)
+            .interactiveDismissDisabled(isSaving || isCleaning)
             .onChange(of: recorder.isRecording) { _, recording in
                 if recording {
                     saveError = nil
@@ -174,6 +203,27 @@ struct NewVoiceView: View {
         saveError = nil
     }
 
+    private func cleanCurrentClip(_ clip: Clip) async {
+        guard let client = model.client else { return }
+        if model.player.isActive(id: Self.playerID) { model.player.stop() }
+        isCleaning = true
+        defer { isCleaning = false }
+        do {
+            let cleaned = try await client.cleanAudio(audio: clip.data, fileExtension: clip.fileExtension)
+            let seconds = (try? AVAudioPlayer(data: cleaned).duration) ?? clip.seconds
+            imported = Clip(
+                data: cleaned,
+                fileExtension: "wav",
+                seconds: seconds,
+                fileName: clip.fileName,
+                isCleaned: true
+            )
+            saveError = nil
+        } catch {
+            saveError = error.localizedDescription
+        }
+    }
+
     private func load(_ result: Result<URL, any Error>) {
         do {
             let url = try result.get()
@@ -199,9 +249,13 @@ struct NewVoiceView: View {
         isSaving = true
         defer { isSaving = false }
         do {
-            try await client.createVoice(name: name.trimmingCharacters(in: .whitespaces),
-                                         language: language.rawValue, audio: clip.data,
-                                         fileExtension: clip.fileExtension)
+            try await client.createVoice(
+                name: name.trimmingCharacters(in: .whitespaces),
+                language: language.rawValue,
+                audio: clip.data,
+                fileExtension: clip.fileExtension,
+                description: description.trimmingCharacters(in: .whitespacesAndNewlines)
+            )
             await model.refresh()
             dismiss()
         } catch {

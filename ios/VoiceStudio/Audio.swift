@@ -256,3 +256,147 @@ private enum AudioSessionControl {
         #endif
     }
 }
+
+/// Blends multiple audio clips with custom weights into a normalized 24 kHz mono WAV.
+enum AudioBlender {
+    enum BlendError: LocalizedError {
+        case emptyInput
+        case unsupportedFormat
+
+        var errorDescription: String? {
+            switch self {
+            case .emptyInput: String(localized: "Select at least two voices to merge.")
+            case .unsupportedFormat: String(localized: "One of the voice clips couldn't be blended.")
+            }
+        }
+    }
+
+    static func blendWAV(clips: [(Data, Double)], sampleRate: Double = 24_000) throws -> Data {
+        guard clips.count >= 2 else { throw BlendError.emptyInput }
+        let totalWeight = clips.reduce(0.0) { $0 + max($1.1, 0) }
+        let normWeights = clips.map { totalWeight > 0 ? max($0.1, 0) / totalWeight : 1.0 / Double(clips.count) }
+
+        var decoded: [[Float]] = []
+        var maxLength = 0
+
+        for (data, _) in clips {
+            let samples = try decodeToMonoFloat(data: data, sampleRate: sampleRate)
+            maxLength = max(maxLength, samples.count)
+            decoded.append(samples)
+        }
+
+        guard maxLength > 0 else { throw BlendError.unsupportedFormat }
+
+        var mixed = [Float](repeating: 0, count: maxLength)
+        for (index, samples) in decoded.enumerated() {
+            let weight = Float(normWeights[index])
+            for i in 0..<samples.count {
+                mixed[i] += samples[i] * weight
+            }
+        }
+
+        // Peak-normalize to 0.95 to avoid clipping.
+        let peak = mixed.reduce(Float(0)) { max($0, abs($1)) }
+        if peak > 0.0001 {
+            let gain = min(0.95 / peak, 2.0)
+            for i in mixed.indices {
+                mixed[i] = max(-1, min(1, mixed[i] * gain))
+            }
+        }
+
+        return encodePCM16WAV(samples: mixed, sampleRate: Int(sampleRate))
+    }
+
+    private static func decodeToMonoFloat(data: Data, sampleRate: Double) throws -> [Float] {
+        let tempURL = URL.temporaryDirectory.appending(path: "blend-\(UUID().uuidString).wav")
+        try data.write(to: tempURL, options: .atomic)
+        defer { try? FileManager.default.removeItem(at: tempURL) }
+
+        let file = try AVAudioFile(forReading: tempURL)
+        let sourceFormat = file.processingFormat
+        let frameCount = AVAudioFrameCount(file.length)
+        guard frameCount > 0,
+              let inputBuffer = AVAudioPCMBuffer(pcmFormat: sourceFormat, frameCapacity: frameCount)
+        else { throw BlendError.unsupportedFormat }
+        try file.read(into: inputBuffer)
+
+        guard let targetFormat = AVAudioFormat(
+            commonFormat: .pcmFormatFloat32,
+            sampleRate: sampleRate,
+            channels: 1,
+            interleaved: false
+        ) else { throw BlendError.unsupportedFormat }
+
+        if sourceFormat.sampleRate == sampleRate, sourceFormat.channelCount == 1,
+           sourceFormat.commonFormat == .pcmFormatFloat32,
+           let channel = inputBuffer.floatChannelData?[0] {
+            return Array(UnsafeBufferPointer(start: channel, count: Int(inputBuffer.frameLength)))
+        }
+
+        guard let converter = AVAudioConverter(from: sourceFormat, to: targetFormat) else {
+            throw BlendError.unsupportedFormat
+        }
+        let ratio = sampleRate / sourceFormat.sampleRate
+        let outputCapacity = AVAudioFrameCount(Double(inputBuffer.frameLength) * ratio) + 1024
+        guard let outputBuffer = AVAudioPCMBuffer(pcmFormat: targetFormat, frameCapacity: outputCapacity) else {
+            throw BlendError.unsupportedFormat
+        }
+
+        var consumed = false
+        var conversionError: NSError?
+        converter.convert(to: outputBuffer, error: &conversionError) { _, outStatus in
+            if consumed {
+                outStatus.pointee = .endOfStream
+                return nil
+            }
+            consumed = true
+            outStatus.pointee = .haveData
+            return inputBuffer
+        }
+
+        if let conversionError { throw conversionError }
+        guard let channel = outputBuffer.floatChannelData?[0], outputBuffer.frameLength > 0 else {
+            throw BlendError.unsupportedFormat
+        }
+        return Array(UnsafeBufferPointer(start: channel, count: Int(outputBuffer.frameLength)))
+    }
+
+    /// Writes a standard 16-bit PCM mono WAV header + sample payload.
+    static func encodePCM16WAV(samples: [Float], sampleRate: Int) -> Data {
+        let numChannels: UInt16 = 1
+        let bitsPerSample: UInt16 = 16
+        let byteRate = UInt32(sampleRate) * UInt32(numChannels) * UInt32(bitsPerSample / 8)
+        let blockAlign = numChannels * (bitsPerSample / 8)
+        let dataSize = UInt32(samples.count * 2)
+        let chunkSize = 36 + dataSize
+
+        var out = Data(capacity: Int(44 + dataSize))
+        out.append(contentsOf: "RIFF".utf8)
+        out.append(littleEndian: chunkSize)
+        out.append(contentsOf: "WAVE".utf8)
+        out.append(contentsOf: "fmt ".utf8)
+        out.append(littleEndian: UInt32(16))
+        out.append(littleEndian: UInt16(1))
+        out.append(littleEndian: numChannels)
+        out.append(littleEndian: UInt32(sampleRate))
+        out.append(littleEndian: byteRate)
+        out.append(littleEndian: blockAlign)
+        out.append(littleEndian: bitsPerSample)
+        out.append(contentsOf: "data".utf8)
+        out.append(littleEndian: dataSize)
+
+        for sample in samples {
+            let clamped = max(-1.0, min(1.0, sample))
+            let int16 = Int16(clamped * Float(Int16.max))
+            out.append(littleEndian: int16)
+        }
+        return out
+    }
+}
+
+private extension Data {
+    mutating func append<T: FixedWidthInteger>(littleEndian value: T) {
+        var le = value.littleEndian
+        Swift.withUnsafeBytes(of: &le) { append(contentsOf: $0) }
+    }
+}

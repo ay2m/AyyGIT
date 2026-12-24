@@ -13,6 +13,7 @@ struct SpeakView: View {
     @State private var audio: Data?
     @State private var file: URL?
     @State private var exportingFile = false
+    @State private var showStudioOptions = false
     @FocusState private var editing: Bool
 
     /// The chosen voice if it still exists, otherwise the first one.
@@ -28,13 +29,21 @@ struct SpeakView: View {
         trimmedText.split(whereSeparator: \.isWhitespace).count
     }
 
+    /// Rough duration estimate (~150 words/min scaled by speed).
+    private var estimatedSeconds: Int {
+        guard wordCount > 0 else { return 0 }
+        let base = (Double(wordCount) / 150.0) * 60.0
+        return max(1, Int((base / max(model.draftSpeed, 0.5)).rounded()))
+    }
+
     private var canGenerate: Bool {
-        !isGenerating && selectedVoice != nil && !trimmedText.isEmpty
+        let hasTargetVoice = selectedVoice != nil || model.backend == .integrated
+        return !isGenerating && hasTargetVoice && !trimmedText.isEmpty
     }
 
     private var suggestedFilename: String {
         let voicePart = selectedVoice?.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let prefix = (voicePart?.isEmpty == false ? voicePart! : "VoiceStudio")
+        let prefix = (voicePart?.isEmpty == false ? voicePart! : "AyyGit")
             .replacingOccurrences(of: "/", with: "-")
         return "\(prefix).wav"
     }
@@ -69,10 +78,14 @@ struct SpeakView: View {
                         Spacer()
 
                         if wordCount > 0 {
-                            Text("\(wordCount) words")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                                .monospacedDigit()
+                            HStack(spacing: 6) {
+                                Text("\(wordCount) words")
+                                Text(verbatim: "•")
+                                Text(verbatim: "~\(estimatedSeconds)s")
+                            }
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
                         }
                     }
                 } header: {
@@ -81,7 +94,9 @@ struct SpeakView: View {
 
                 Section {
                     Picker("Voice", selection: Binding(get: { selectedVoice?.id }, set: { model.draftVoiceID = $0 })) {
-                        if model.voices.isEmpty { Text("No voices yet").tag(String?.none) }
+                        if model.voices.isEmpty {
+                            Text(model.backend == .integrated ? "Default voice" : "No voices yet").tag(String?.none)
+                        }
                         ForEach(model.voices) { voice in
                             Text(voice.name).tag(Optional(voice.id))
                         }
@@ -89,24 +104,57 @@ struct SpeakView: View {
                     Picker("Language", selection: $model.draftLanguage) {
                         ForEach(SpeechLanguage.allCases) { Text($0.title).tag($0) }
                     }
-                    VStack(alignment: .leading, spacing: 10) {
-                        LabeledContent("Speed") {
-                            Text(model.draftSpeed, format: .number.precision(.fractionLength(2))) + Text(verbatim: "×")
-                        }
-                        Slider(value: $model.draftSpeed, in: 0.5...2.0, step: 0.05) { Text("Speed") }
-                        HStack(spacing: 8) {
-                            ForEach(Self.speedPresets, id: \.self) { preset in
-                                let selected = abs(model.draftSpeed - preset) < 0.01
-                                Button {
-                                    model.draftSpeed = preset
-                                } label: {
-                                    Text(preset, format: .number.precision(.fractionLength(preset == 1.0 || preset == 1.5 ? 1 : 2)))
-                                        + Text(verbatim: "×")
+
+                    if model.backend == .voiceStudio {
+                        VStack(alignment: .leading, spacing: 10) {
+                            LabeledContent("Speed") {
+                                Text(model.draftSpeed, format: .number.precision(.fractionLength(2))) + Text(verbatim: "×")
+                            }
+                            Slider(value: $model.draftSpeed, in: 0.5...2.0, step: 0.05) { Text("Speed") }
+                            HStack(spacing: 8) {
+                                ForEach(Self.speedPresets, id: \.self) { preset in
+                                    let selected = abs(model.draftSpeed - preset) < 0.01
+                                    Button {
+                                        model.draftSpeed = preset
+                                    } label: {
+                                        Text(preset, format: .number.precision(.fractionLength(preset == 1.0 || preset == 1.5 ? 1 : 2)))
+                                            + Text(verbatim: "×")
+                                    }
+                                    .buttonStyle(.bordered)
+                                    .controlSize(.small)
+                                    .tint(selected ? .accentColor : .secondary)
+                                    .frame(maxWidth: .infinity)
                                 }
-                                .buttonStyle(.bordered)
-                                .controlSize(.small)
-                                .tint(selected ? .accentColor : .secondary)
-                                .frame(maxWidth: .infinity)
+                            }
+                        }
+
+                        if !model.effectPresets.isEmpty {
+                            Picker("Audio effect", selection: $model.draftEffectPreset) {
+                                ForEach(model.effectPresets) { preset in
+                                    Text("\(preset.icon ?? "") \(preset.label)".trimmingCharacters(in: .whitespaces))
+                                        .tag(preset.id)
+                                }
+                            }
+                        }
+
+                        DisclosureGroup("Studio controls", isExpanded: $showStudioOptions) {
+                            TextField("Expressive direction (optional)", text: $model.draftInstruct)
+                            Toggle("Denoise reference", isOn: $model.draftDenoise)
+                            Toggle("Studio mastering", isOn: $model.draftPostprocess)
+                            Toggle("Pronunciation rules", isOn: $model.draftPronounce)
+                            Stepper(value: $model.draftNumSteps, in: 8...32, step: 4) {
+                                LabeledContent("Quality steps", value: "\(model.draftNumSteps)")
+                            }
+                            HStack {
+                                TextField("Seed (optional)", text: $model.draftSeedText)
+                                #if os(iOS)
+                                    .keyboardType(.asciiCapableNumberPad)
+                                #endif
+                                Button("Random", systemImage: "dice") {
+                                    model.draftSeedText = String(Int.random(in: 1...999_999))
+                                }
+                                .buttonStyle(.borderless)
+                                .font(.caption)
                             }
                         }
                     }
@@ -192,7 +240,7 @@ struct SpeakView: View {
     }
 
     private func generate() async {
-        guard let client = model.client, let voice = selectedVoice else { return }
+        guard let client = model.client else { return }
         editing = false
         isGenerating = true
         generationStart = Date()
@@ -203,12 +251,18 @@ struct SpeakView: View {
             generationTask = nil
         }
         do {
-            let result = try await client.generate(
-                text: model.draftText,
-                voiceID: voice.id,
-                language: model.draftLanguage.rawValue,
-                speed: model.draftSpeed
-            )
+            let result: Data
+            if let voice = selectedVoice {
+                result = try await client.generate(
+                    text: model.draftText,
+                    voiceID: voice.id,
+                    language: model.draftLanguage.rawValue,
+                    speed: model.draftSpeed,
+                    options: model.currentGenerationOptions
+                )
+            } else {
+                result = try await client.synthesizeDefault(text: model.draftText, language: model.draftLanguage)
+            }
             try Task.checkCancellation()
             let url = URL.temporaryDirectory.appending(path: suggestedFilename)
             try result.write(to: url, options: .atomic)

@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		54AECE77D1B1E83E1108E87E /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 97230055627084F919C8C222 /* InfoPlist.xcstrings */; };
 		6002850C54C973537607CBFC /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF8DFB7AE2A92E697FEFC7E1 /* Models.swift */; };
+		604C597330DCD4AD00F53BC7 /* VoiceToolsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 604C597230DCD4AD00F53BC7 /* VoiceToolsViews.swift */; };
+		604C597530DCD4AE00F53BC7 /* StudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 604C597430DCD4AE00F53BC7 /* StudioView.swift */; };
 		6080CF14B015222874E38459 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 37891172C51E07FE73B65A69 /* Localizable.xcstrings */; };
 		6356E6DE65C2FFF6F74A5B86 /* APIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA768B3F2B714100D0C00CBD /* APIClientTests.swift */; };
 		644C9E66308DD0C14F67BBFE /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 161B48ECDE68022BAEB7155D /* AppModel.swift */; };
@@ -40,6 +42,8 @@
 		22F6FAC6F490B8545CF923EE /* DesignVoiceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignVoiceView.swift; sourceTree = "<group>"; };
 		37891172C51E07FE73B65A69 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		44DB4378C5D9FA9E65C4F447 /* ConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectView.swift; sourceTree = "<group>"; };
+		604C597230DCD4AD00F53BC7 /* VoiceToolsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceToolsViews.swift; sourceTree = "<group>"; };
+		604C597430DCD4AE00F53BC7 /* StudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioView.swift; sourceTree = "<group>"; };
 		7A6B650DEC852A634AA81CD7 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		81B236A1BFCBD74AAD47BF82 /* VoiceStudioTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VoiceStudioTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		833A15C357851D5405D3D5C8 /* NewVoiceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewVoiceView.swift; sourceTree = "<group>"; };
@@ -75,6 +79,8 @@
 				833A15C357851D5405D3D5C8 /* NewVoiceView.swift */,
 				BA27CDFDD0793A2856E80236 /* SpeakView.swift */,
 				CC68755326B03A65E1FAA41D /* VoicesView.swift */,
+				604C597230DCD4AD00F53BC7 /* VoiceToolsViews.swift */,
+				604C597430DCD4AE00F53BC7 /* StudioView.swift */,
 			);
 			path = VoiceStudio;
 			sourceTree = "<group>";
@@ -208,6 +214,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				604C597530DCD4AE00F53BC7 /* StudioView.swift in Sources */,
+				604C597330DCD4AD00F53BC7 /* VoiceToolsViews.swift in Sources */,
 				6CF4CE1DFED89FC7CFD481F6 /* APIClient.swift in Sources */,
 				F1EA4503FA1AF7A3DB64A116 /* App.swift in Sources */,
 				644C9E66308DD0C14F67BBFE /* AppModel.swift in Sources */,
