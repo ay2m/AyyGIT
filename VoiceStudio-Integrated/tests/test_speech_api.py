@@ -155,3 +155,16 @@ def test_live_conversation_sends_the_reply_and_its_audio(api):
 
     assert reply["user_text"] == "hello there"
     assert len(audio) == 24000
+
+
+def test_the_voice_list_gives_each_recording_its_size(api, clip):
+    created = requests.post(
+        f"http://{api.address}/voices/create",
+        params={"name": "sized"}, files={"file": clip}, headers=WITH_KEY, timeout=30,
+    ).json()
+
+    voices = requests.get(
+        f"http://{api.address}/voices", params={"limit": 100}, headers=WITH_KEY, timeout=10
+    ).json()["voices"]
+
+    assert next(v for v in voices if v["id"] == created["id"])["file_size"] == 32000

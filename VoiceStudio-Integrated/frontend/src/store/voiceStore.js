@@ -1,7 +1,5 @@
 import { create } from 'zustand';
-import axios from 'axios';
-
-const API_BASE_URL = 'http://localhost:8000';
+import { api } from './api';
 
 export const useVoiceStore = create((set, get) => ({
   // State
@@ -24,7 +22,7 @@ export const useVoiceStore = create((set, get) => ({
       params.append('skip', skip);
       params.append('limit', limit);
 
-      const response = await axios.get(`${API_BASE_URL}/voices?${params}`);
+      const response = await api.get(`/voices?${params}`);
       set({ voices: response.data.voices, loading: false });
     } catch (error) {
       set({ error: error.message, loading: false });
@@ -34,7 +32,7 @@ export const useVoiceStore = create((set, get) => ({
   getVoiceDetails: async (voiceId) => {
     set({ loading: true, error: null });
     try {
-      const response = await axios.get(`${API_BASE_URL}/voices/${voiceId}`);
+      const response = await api.get(`/voices/${voiceId}`);
       set({ selectedVoice: response.data, loading: false });
       return response.data;
     } catch (error) {
@@ -54,8 +52,8 @@ export const useVoiceStore = create((set, get) => ({
         language
       });
 
-      const response = await axios.post(
-        `${API_BASE_URL}/voices/create?${params}`,
+      const response = await api.post(
+        `/voices/create?${params}`,
         formData,
         { headers: { 'Content-Type': 'multipart/form-data' } }
       );
@@ -75,7 +73,7 @@ export const useVoiceStore = create((set, get) => ({
   deleteVoice: async (voiceId) => {
     set({ loading: true, error: null });
     try {
-      await axios.delete(`${API_BASE_URL}/voices/${voiceId}`);
+      await api.delete(`/voices/${voiceId}`);
 
       set((state) => ({
         voices: state.voices.filter((v) => v.id !== voiceId),
@@ -88,10 +86,16 @@ export const useVoiceStore = create((set, get) => ({
     }
   },
 
+  // An <audio> tag cannot send the key, so the recording is fetched and played from memory
+  getVoiceAudioUrl: async (voiceId) => {
+    const response = await api.get(`/voices/${voiceId}/audio`, { responseType: 'blob' });
+    return window.URL.createObjectURL(response.data);
+  },
+
   downloadVoiceAudio: async (voiceId) => {
     try {
-      const response = await axios.get(
-        `${API_BASE_URL}/voices/${voiceId}/audio`,
+      const response = await api.get(
+        `/voices/${voiceId}/audio`,
         { responseType: 'blob' }
       );
 
@@ -121,8 +125,8 @@ export const useVoiceStore = create((set, get) => ({
       voiceIds.forEach((id) => params.append('voice_ids', id));
       if (weights) weights.forEach((w) => params.append('weights', w));
 
-      const response = await axios.post(
-        `${API_BASE_URL}/voices/merge?${params}`
+      const response = await api.post(
+        `/voices/merge?${params}`
       );
 
       set((state) => ({
@@ -140,8 +144,8 @@ export const useVoiceStore = create((set, get) => ({
   getMergeHistory: async (voiceId) => {
     set({ loading: true, error: null });
     try {
-      const response = await axios.get(
-        `${API_BASE_URL}/voices/${voiceId}/merge-history`
+      const response = await api.get(
+        `/voices/${voiceId}/merge-history`
       );
       set({ mergeHistory: response.data, loading: false });
       return response.data;
@@ -160,8 +164,9 @@ export const useVoiceStore = create((set, get) => ({
         language
       });
 
-      const response = await axios.get(
-        `${API_BASE_URL}/synthesis/voice?${params}`,
+      const response = await api.post(
+        `/synthesis/voice?${params}`,
+        null,
         { responseType: 'blob' }
       );
 
@@ -183,8 +188,8 @@ export const useVoiceStore = create((set, get) => ({
         language
       });
 
-      const response = await axios.get(
-        `${API_BASE_URL}/synthesis/preview?${params}`
+      const response = await api.get(
+        `/synthesis/preview?${params}`
       );
 
       return response.data;
@@ -198,8 +203,8 @@ export const useVoiceStore = create((set, get) => ({
     set({ loading: true, error: null });
     try {
       const params = new URLSearchParams({ limit });
-      const response = await axios.get(
-        `${API_BASE_URL}/voices/${voiceId}/synthesis-history?${params}`
+      const response = await api.get(
+        `/voices/${voiceId}/synthesis-history?${params}`
       );
       set({ synthesisHistory: response.data.syntheses, loading: false });
       return response.data;
@@ -215,7 +220,7 @@ export const useVoiceStore = create((set, get) => ({
       const params = new URLSearchParams();
       if (backupName) params.append('backup_name', backupName);
 
-      const response = await axios.post(`${API_BASE_URL}/database/backup?${params}`);
+      const response = await api.post(`/database/backup?${params}`);
       set({ loading: false });
       return response.data;
     } catch (error) {
@@ -227,7 +232,7 @@ export const useVoiceStore = create((set, get) => ({
   verifyDatabase: async () => {
     set({ loading: true, error: null });
     try {
-      const response = await axios.get(`${API_BASE_URL}/database/verify`);
+      const response = await api.get(`/database/verify`);
       set({ loading: false });
       return response.data;
     } catch (error) {
@@ -239,7 +244,7 @@ export const useVoiceStore = create((set, get) => ({
   getDatabaseStats: async () => {
     set({ loading: true, error: null });
     try {
-      const response = await axios.get(`${API_BASE_URL}/database/stats`);
+      const response = await api.get(`/database/stats`);
       set({ databaseStats: response.data, loading: false });
       return response.data;
     } catch (error) {

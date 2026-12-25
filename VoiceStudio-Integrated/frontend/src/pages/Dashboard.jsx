@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useVoiceStore } from '../store/voiceStore';
-import { FiUpload, FiMerge2, FiVolume2, FiSettings, FiBarChart2 } from 'react-icons/fi';
+import { FiUpload, FiGitMerge, FiVolume2, FiSettings, FiBarChart2 } from 'react-icons/fi';
 import '../styles/Dashboard.css';
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { databaseStats, getDatabaseStats, voices, fetchVoices } = useVoiceStore();
+  const { databaseStats, getDatabaseStats, voices, fetchVoices, error } = useVoiceStore();
 
   useEffect(() => {
     getDatabaseStats();
@@ -21,7 +21,7 @@ export default function Dashboard() {
       action: () => navigate('/voices')
     },
     {
-      icon: FiMerge2,
+      icon: FiGitMerge,
       title: 'Merge Voices',
       description: 'Blend multiple voices into one',
       action: () => navigate('/merge')
@@ -46,6 +46,8 @@ export default function Dashboard() {
         <h1>🎤 VoiceStudio</h1>
         <p>Advanced AI Voice Management Platform</p>
       </header>
+
+      {error && <div className="error-banner">{error}</div>}
 
       {databaseStats && (
         <section className="stats-grid">

@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useVoiceStore } from '../store/voiceStore';
 import { FiArrowLeft, FiDownload, FiCheck, FiAlertCircle } from 'react-icons/fi';
+import { API_BASE_URL, getApiKey, saveApiKey } from '../store/api';
 import '../styles/Settings.css';
 
 export default function Settings() {
@@ -17,6 +18,16 @@ export default function Settings() {
 
   const [backupStatus, setBackupStatus] = React.useState(null);
   const [verifyStatus, setVerifyStatus] = React.useState(null);
+  const [apiKey, setApiKey] = React.useState(getApiKey);
+  const [keySaved, setKeySaved] = React.useState(false);
+
+  const handleSaveKey = (e) => {
+    e.preventDefault();
+    saveApiKey(apiKey);
+    setKeySaved(true);
+    useVoiceStore.setState({ databaseStats: null });
+    getDatabaseStats();
+  };
 
   useEffect(() => {
     getDatabaseStats();
@@ -148,14 +159,32 @@ export default function Settings() {
 
         <section className="settings-section">
           <h2>API Configuration</h2>
+          <form className="api-key-form" onSubmit={handleSaveKey}>
+            <label htmlFor="api-key">API key</label>
+            <input
+              id="api-key"
+              type="password"
+              autoComplete="off"
+              value={apiKey}
+              onChange={(e) => {
+                setApiKey(e.target.value);
+                setKeySaved(false);
+              }}
+              placeholder="VOICESTUDIO_API_KEY from the server's .env file"
+            />
+            <button type="submit" className="btn btn-primary">Save key</button>
+          </form>
+          <p className="hint">
+            {keySaved ? 'Key saved in this browser.' : 'The key stays in this browser.'}
+          </p>
           <div className="api-config">
             <div className="config-item">
               <label>API Base URL</label>
-              <code>http://localhost:8000</code>
+              <code>{API_BASE_URL}</code>
             </div>
             <div className="config-item">
               <label>WebSocket Endpoint</label>
-              <code>ws://localhost:8000/ws</code>
+              <code>ws://localhost:8000/ws/conversation</code>
             </div>
           </div>
           <p className="hint">

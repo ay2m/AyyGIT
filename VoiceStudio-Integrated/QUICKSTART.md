@@ -132,6 +132,20 @@ print(langs)
 
 ---
 
+## 🖥️ واجهة الويب - Web app
+
+تحتاج إلى Node.js 20 أو أحدث، وإلى الخادم يعمل على المنفذ 8000.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+افتح `http://localhost:5173`، ثم من **Settings** أدخل `VOICESTUDIO_API_KEY` واضغط **Save key**. يبقى المفتاح محفوظاً في هذا المتصفح.
+
+---
+
 ## API Endpoints
 
 كل الطلبات تحتاج إلى المفتاح في ترويسة `X-API-Key`، ما عدا `/health` وصفحات التوثيق (`/docs` و `/redoc` و `/openapi.json`).

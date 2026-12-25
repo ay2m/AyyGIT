@@ -8,8 +8,8 @@ import {
   FiTrash2,
   FiArrowLeft,
   FiInfo,
-  FiHistory,
-  FiMerge2
+  FiClock,
+  FiGitMerge
 } from 'react-icons/fi';
 import '../styles/VoiceDetail.css';
 
@@ -52,8 +52,9 @@ export default function VoiceDetail() {
     }
   };
 
-  if (loading) return <div className="loading">Loading voice details...</div>;
-  if (!selectedVoice) return <div className="error">Voice not found</div>;
+  // Only the first load replaces the page: later requests must not wipe what is typed in it
+  if (loading && selectedVoice?.id !== voiceId) return <div className="loading">Loading voice details...</div>;
+  if (!selectedVoice) return <div className="error">{error || 'Voice not found'}</div>;
 
   return (
     <div className="voice-detail">
@@ -78,7 +79,7 @@ export default function VoiceDetail() {
             onClick={() => navigate('/merge', { state: { preSelected: voiceId } })}
             title="Merge with other voices"
           >
-            <FiMerge2 />
+            <FiGitMerge />
           </button>
           <button
             className="btn btn-danger"
@@ -135,7 +136,7 @@ export default function VoiceDetail() {
           className={`tab ${activeTab === 'history' ? 'active' : ''}`}
           onClick={() => setActiveTab('history')}
         >
-          <FiHistory /> History
+          <FiClock /> History
         </button>
       </div>
 
