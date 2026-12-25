@@ -5,6 +5,7 @@
 fastapi==0.104.1
 uvicorn[standard]==0.24.0
 python-multipart==0.0.31
+websockets>=14  # client_example.py
 
 # Audio Processing
 librosa==0.10.0

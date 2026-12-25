@@ -108,6 +108,7 @@ def running_server(tmp_path_factory):
         patch.chdir(tmp_path_factory.mktemp("server"))  # the API stores its data in ./voices
         patch.setenv("VOICESTUDIO_API_KEY", API_KEY)
         patch.setenv("CORS_ORIGINS", ALLOWED_SITE)
+        patch.setenv("MAX_UPLOAD_MB", "1")
         patch.setattr(core_engine.VoiceStudioEngine, "_init_models", init_models)
 
         thread = threading.Thread(target=serve, daemon=True)

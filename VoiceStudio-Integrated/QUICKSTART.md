@@ -28,7 +28,7 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 docker build -t voicestudio .
 
 # تشغيل الحاوية
-docker run --env-file .env -p 8000:8000 voicestudio
+docker run --env-file .env -p 8000:8000 -v "$(pwd)/voices:/app/voices" voicestudio
 
 # أو باستخدام Docker Compose
 docker-compose up
@@ -134,7 +134,9 @@ print(langs)
 
 ## API Endpoints
 
-كل الطلبات تحتاج إلى المفتاح في ترويسة `X-API-Key`، ما عدا `/health`.
+كل الطلبات تحتاج إلى المفتاح في ترويسة `X-API-Key`، ما عدا `/health` وصفحات التوثيق (`/docs` و `/redoc` و `/openapi.json`).
+
+أكبر ملف يقبله الخادم 50 ميجابايت، ويمكن تغيير الحد بالمتغير `MAX_UPLOAD_MB` في ملف `.env`.
 
 ### Health Check
 ```

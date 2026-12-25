@@ -8,6 +8,7 @@ from fastapi.requests import HTTPConnection
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import APIKeyHeader
+from starlette.datastructures import Headers
 from dotenv import load_dotenv
 import numpy as np
 import io
@@ -16,6 +17,7 @@ from core_engine import VoiceStudioEngine, Language, AudioConfig, OptimizedVoice
 from database import VoiceStudioDB
 import asyncio
 import json
+import logging
 import os
 from pathlib import Path
 import secrets
@@ -33,6 +35,55 @@ if not API_KEY:
         "python -c 'import secrets; print(secrets.token_urlsafe(32))'"
     )
 
+# أكبر طلب يقبله الخادم - The largest request the server accepts
+MAX_UPLOAD_MB = int(os.environ.get("MAX_UPLOAD_MB", "50"))
+MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
+
+# لا تحتاج إلى مفتاح - These need no key
+OPEN_PATHS = {"/health", "/docs", "/docs/oauth2-redirect", "/redoc", "/openapi.json"}
+
+WRONG_KEY = "مفتاح API مفقود أو غير صحيح - Missing or wrong API key"
+TOO_LARGE = f"الملف أكبر من {MAX_UPLOAD_MB} ميجابايت - The upload is larger than {MAX_UPLOAD_MB} MB"
+
+
+def key_matches(sent: str) -> bool:
+    return secrets.compare_digest(sent.encode(), API_KEY.encode())
+
+
+class GuardUploads:
+    """
+    يرفض الطلب قبل قراءة محتواه: بدون مفتاح، أو أكبر من الحد
+    Refuses a request before its body is read: no key, or larger than the limit.
+    FastAPI stores an upload before it runs dependencies, so this has to be middleware.
+    """
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+
+        headers = Headers(scope=scope)
+        if scope["path"] not in OPEN_PATHS and not key_matches(headers.get("x-api-key", "")):
+            return await JSONResponse({"detail": WRONG_KEY}, status_code=401)(scope, receive, send)
+
+        too_large = JSONResponse({"detail": TOO_LARGE}, status_code=413)
+        if int(headers.get("content-length", 0)) > MAX_UPLOAD_BYTES:
+            return await too_large(scope, receive, send)
+
+        received = 0
+
+        async def limited_receive():
+            nonlocal received
+            message = await receive()
+            received += len(message.get("body", b""))
+            if received > MAX_UPLOAD_BYTES:
+                raise HTTPException(status_code=413, detail=TOO_LARGE)
+            return message
+
+        await self.app(scope, limited_receive, send)
+
 
 class RequireApiKey(APIKeyHeader):
     """
@@ -46,11 +97,11 @@ class RequireApiKey(APIKeyHeader):
         if connection.scope["path"] == "/health":
             return
         sent = connection.headers.get(self.model.name, "")
-        if secrets.compare_digest(sent.encode(), API_KEY.encode()):
+        if key_matches(sent):
             return
         if connection.scope["type"] == "websocket":
             raise WebSocketException(code=status.WS_1008_POLICY_VIOLATION)
-        raise HTTPException(status_code=401, detail="مفتاح API مفقود أو غير صحيح - Missing or wrong API key")
+        raise HTTPException(status_code=401, detail=WRONG_KEY)
 
 
 app = FastAPI(
@@ -64,6 +115,15 @@ app = FastAPI(
 # Websites whose pages may call the API from a browser. The default is the bundled web app.
 ALLOWED_ORIGINS = os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(",")
 
+if "*" in (origin.strip() for origin in ALLOWED_ORIGINS):
+    logging.warning(
+        "CORS_ORIGINS=* lets every website call this API from a browser. "
+        "List the websites you use instead, for example http://localhost:5173"
+    )
+
+# الأخير المضاف يعمل أولاً، لذلك تصل ردود الرفض مع ترويسات CORS
+# The last one added runs first, so refusals still carry the CORS headers
+app.add_middleware(GuardUploads)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[origin.strip() for origin in ALLOWED_ORIGINS],
