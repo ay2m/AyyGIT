@@ -528,6 +528,7 @@ async def list_voice_models(
                 "description": v.description,
                 "language": v.language.value,
                 "duration": v.duration,
+                "file_size": v.file_size,
                 "quality_score": v.quality_score,
                 "voice_type": v.voice_type,
                 "tags": v.tags,

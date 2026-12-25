@@ -4,12 +4,35 @@ import { useVoiceStore } from '../store/voiceStore';
 import '../styles/VoicePlayer.css';
 
 export default function VoicePlayer({ voiceId }) {
-  const { selectedVoice, downloadVoiceAudio, loading } = useVoiceStore();
+  const { selectedVoice, getVoiceAudioUrl, downloadVoiceAudio, loading } = useVoiceStore();
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(1);
+  const [audioUrl, setAudioUrl] = useState(null);
+  const [audioError, setAudioError] = useState(null);
+  const hasAudio = selectedVoice?.id === voiceId && selectedVoice.audio_exists;
+
+  useEffect(() => {
+    if (!hasAudio) return;
+    let url = null;
+    let gone = false;
+    setAudioError(null);
+    getVoiceAudioUrl(voiceId)
+      .then((created) => {
+        url = created;
+        if (gone) window.URL.revokeObjectURL(url);
+        else setAudioUrl(url);
+      })
+      .catch((err) => setAudioError(err.message));
+
+    return () => {
+      gone = true;
+      setAudioUrl(null);
+      if (url) window.URL.revokeObjectURL(url);
+    };
+  }, [voiceId, hasAudio]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -28,7 +51,7 @@ export default function VoicePlayer({ voiceId }) {
       audio.removeEventListener('loadedmetadata', updateDuration);
       audio.removeEventListener('ended', handleEnded);
     };
-  }, []);
+  }, [audioUrl]);
 
   const handlePlayPause = () => {
     const audio = audioRef.current;
@@ -74,10 +97,6 @@ export default function VoicePlayer({ voiceId }) {
   if (!selectedVoice) {
     return <div className="voice-player loading">Loading audio player...</div>;
   }
-
-  const audioUrl = selectedVoice.audio_file_path
-    ? `http://localhost:8000/voices/${voiceId}/audio`
-    : null;
 
   return (
     <div className="voice-player">
@@ -148,7 +167,9 @@ export default function VoicePlayer({ voiceId }) {
           </div>
         </>
       ) : (
-        <div className="player-empty">No audio file available</div>
+        <div className="player-empty">
+          {audioError || (hasAudio ? 'Loading audio...' : 'No audio file available')}
+        </div>
       )}
     </div>
   );

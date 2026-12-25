@@ -15,11 +15,11 @@ Complete React 18 Single Page Application with Zustand state management, React R
 ```
 Frontend Framework: React 18.2
 State Management: Zustand 4.4
-Routing: React Router 6.20
+Routing: React Router 7
 Build Tool: Vite
 Styling: CSS with dark theme
 Package Manager: npm
-Node Version: 14+ (recommended 18+)
+Node Version: 20+
 ```
 
 ### Directory Structure
