@@ -9,9 +9,14 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
       - DEVICE=cuda  # تغيير إلى cuda للـ GPU
+      # من ملف .env - From the .env file
+      - VOICESTUDIO_API_KEY=${VOICESTUDIO_API_KEY:?Set VOICESTUDIO_API_KEY in .env}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:5173}
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-50}
     volumes:
       - ./logs:/app/logs
       - ./models:/app/models
+      - ./voices:/app/voices
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]

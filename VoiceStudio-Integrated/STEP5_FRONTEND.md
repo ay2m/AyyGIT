@@ -458,7 +458,7 @@ npm run build
 npm run build
 
 # Serve from same origin
-# Backend CORS must allow frontend origin
+# Or add the site's address to CORS_ORIGINS in the backend's .env
 ```
 
 ## Troubleshooting

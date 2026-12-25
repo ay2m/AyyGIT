@@ -2,6 +2,25 @@
 
 ## التثبيت والتشغيل الفوري
 
+### أولاً: أنشئ مفتاح الـ API 🔑
+
+لا يعمل الخادم بدون مفتاح، وكل طلب يحتاج إليه.
+
+```bash
+# 1. انسخ ملف الإعدادات
+cp .env.example .env
+
+# 2. أنشئ مفتاحاً
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+
+# 3. ضع المفتاح في ملف .env
+# VOICESTUDIO_API_KEY=YOUR_API_KEY
+```
+
+> ⚠️ لا تشارك المفتاح ولا ترفع ملف `.env` إلى Git.
+
+---
+
 ### الطريقة 1️⃣: Docker (الأسهل)
 
 ```bash
@@ -9,13 +28,13 @@
 docker build -t voicestudio .
 
 # تشغيل الحاوية
-docker run -p 8000:8000 voicestudio
+docker run --env-file .env -p 8000:8000 -v "$(pwd)/voices:/app/voices" voicestudio
 
 # أو باستخدام Docker Compose
 docker-compose up
 ```
 
-زيارة: `http://localhost:8000/docs` (Swagger API)
+زيارة: `http://localhost:8000/docs` (Swagger API)، ثم اضغط **Authorize** وأدخل المفتاح لتجربة الطلبات.
 
 ---
 
@@ -49,6 +68,7 @@ import requests
 with open("audio.wav", "rb") as f:
     response = requests.post(
         "http://localhost:8000/transcribe",
+        headers={"X-API-Key": "YOUR_API_KEY"},
         files={"file": f},
         params={"language": "ar"}
     )
@@ -58,6 +78,7 @@ with open("audio.wav", "rb") as f:
 ### 2️⃣ تحويل نص إلى صوت
 ```bash
 curl -X POST "http://localhost:8000/synthesize?text=السلام عليكم&language=ar" \
+     -H "X-API-Key: YOUR_API_KEY" \
      --output output.wav
 ```
 
@@ -68,6 +89,7 @@ import requests
 with open("audio.wav", "rb") as f:
     response = requests.post(
         "http://localhost:8000/conversation",
+        headers={"X-API-Key": "YOUR_API_KEY"},
         files={"file": f}
     )
     result = response.json()
@@ -79,7 +101,7 @@ with open("audio.wav", "rb") as f:
 ```python
 from client_example import VoiceStudioClient
 
-client = VoiceStudioClient()
+client = VoiceStudioClient()  # يقرأ المفتاح من ملف .env
 
 # تحويل صوت
 result = client.transcribe_file("audio.wav", language="ar")
@@ -111,6 +133,10 @@ print(langs)
 ---
 
 ## API Endpoints
+
+كل الطلبات تحتاج إلى المفتاح في ترويسة `X-API-Key`، ما عدا `/health` وصفحات التوثيق (`/docs` و `/redoc` و `/openapi.json`).
+
+أكبر ملف يقبله الخادم 50 ميجابايت، ويمكن تغيير الحد بالمتغير `MAX_UPLOAD_MB` في ملف `.env`.
 
 ### Health Check
 ```
@@ -190,6 +216,12 @@ RASA_SERVER_URL=http://localhost:5005
 ---
 
 ## استكشاف الأخطاء
+
+### المشكلة: "Missing or wrong API key"
+أرسل المفتاح الموجود في ملف `.env` في ترويسة `X-API-Key`.
+
+### المشكلة: موقعك لا يستطيع الاتصال بالـ API من المتصفح
+أضف عنوان الموقع إلى `CORS_ORIGINS` في ملف `.env`، ثم أعد تشغيل الخادم.
 
 ### المشكلة: "Models not loaded"
 ```bash

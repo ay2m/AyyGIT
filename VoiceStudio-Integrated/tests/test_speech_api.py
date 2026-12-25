@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 import requests
 import soundfile as sf
-from conftest import tone, wav
+from conftest import WITH_KEY, tone, wav
 from websockets.sync.client import connect
 
 LANGUAGES = ["ar", "en", "fr", "es"]
@@ -20,7 +20,9 @@ LANGUAGES_WITH_A_BARK_VOICE = ["en", "fr", "es"]
 
 def post(api, path, clip=None, **params):
     files = {"file": ("clip.wav", clip, "audio/wav")} if clip else None
-    return requests.post(f"http://{api.address}{path}", params=params, files=files, timeout=30)
+    return requests.post(
+        f"http://{api.address}{path}", params=params, files=files, headers=WITH_KEY, timeout=30
+    )
 
 
 def assert_playable_wav(response):
@@ -146,7 +148,7 @@ def test_conversation_replies_are_spoken_as_arabic(api, clip):
 
 
 def test_live_conversation_sends_the_reply_and_its_audio(api):
-    with connect(f"ws://{api.address}/ws/conversation") as socket:
+    with connect(f"ws://{api.address}/ws/conversation", additional_headers=WITH_KEY) as socket:
         socket.send(tone(16000).tobytes())
         reply = json.loads(socket.recv(timeout=30))
         audio = np.frombuffer(socket.recv(timeout=30), dtype=np.float32)
