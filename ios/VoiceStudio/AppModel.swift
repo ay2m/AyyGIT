@@ -78,6 +78,55 @@ final class AppModel {
     /// Conversation turns for the Studio AI Voice Chat.
     var conversationTurns: [ConversationTurn] = []
 
+    // MARK: - Hackrouter AI
+
+    var hackrouterAPIKey: String = Keychain.read(account: Keychain.hackrouterAccount) ?? "" {
+        didSet {
+            let trimmed = hackrouterAPIKey.trimmingCharacters(in: .whitespacesAndNewlines)
+            if trimmed.isEmpty {
+                Keychain.delete(account: Keychain.hackrouterAccount)
+            } else {
+                Keychain.write(trimmed, account: Keychain.hackrouterAccount)
+            }
+            if trimmed != oldValue.trimmingCharacters(in: .whitespacesAndNewlines) {
+                hackrouterAccount = nil
+            }
+        }
+    }
+
+    var hackrouterModelID: String = UserDefaults.standard.string(forKey: Keys.hackrouterModelID) ?? HackrouterClient.defaultModelID {
+        didSet { UserDefaults.standard.set(hackrouterModelID, forKey: Keys.hackrouterModelID) }
+    }
+
+    var hackrouterSystemPrompt: String = UserDefaults.standard.string(forKey: Keys.hackrouterSystemPrompt) ?? HackrouterClient.defaultSystemPrompt {
+        didSet { UserDefaults.standard.set(hackrouterSystemPrompt, forKey: Keys.hackrouterSystemPrompt) }
+    }
+
+    var useHackrouterInConversation: Bool = {
+        UserDefaults.standard.object(forKey: Keys.useHackrouterInConversation) as? Bool ?? true
+    }() {
+        didSet { UserDefaults.standard.set(useHackrouterInConversation, forKey: Keys.useHackrouterInConversation) }
+    }
+
+    private(set) var hackrouterModels: [HackrouterModel] = HackrouterModel.fallbackModels
+    private(set) var hackrouterAccount: HackrouterAccount?
+
+    var isHackrouterConfigured: Bool {
+        !hackrouterAPIKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    var shouldUseHackrouterForConversation: Bool {
+        isHackrouterConfigured && useHackrouterInConversation
+    }
+
+    var hackrouterClient: HackrouterClient {
+        HackrouterClient(apiKey: hackrouterAPIKey)
+    }
+
+    var selectedHackrouterModel: HackrouterModel? {
+        hackrouterModels.first { $0.id == hackrouterModelID }
+    }
+
     private var didAutoConnect = false
     private var audioCache: [String: Data] = [:]
     private var audioCacheOrder: [String] = []
@@ -290,6 +339,28 @@ final class AppModel {
         return entries
     }
 
+    // MARK: - Hackrouter AI Actions
+
+    func refreshHackrouterModels() async throws {
+        let fetched = try await hackrouterClient.models()
+        guard !fetched.isEmpty else { return }
+        hackrouterModels = fetched
+        if !fetched.contains(where: { $0.id == hackrouterModelID }), let first = fetched.first {
+            hackrouterModelID = first.id
+        }
+    }
+
+    @discardableResult
+    func verifyHackrouterAccount() async throws -> HackrouterAccount {
+        let account = try await hackrouterClient.account()
+        hackrouterAccount = account
+        return account
+    }
+
+    func resetHackrouterSystemPrompt() {
+        hackrouterSystemPrompt = HackrouterClient.defaultSystemPrompt
+    }
+
     private enum Keys {
         static let address = "address"
         static let tab = "tab"
@@ -304,17 +375,23 @@ final class AppModel {
         static let speakNumSteps = "speak.numSteps"
         static let recentAddresses = "recentAddresses"
         static let dictations = "dictations"
+        static let hackrouterModelID = "hackrouter.modelID"
+        static let hackrouterSystemPrompt = "hackrouter.systemPrompt"
+        static let useHackrouterInConversation = "hackrouter.useInConversation"
     }
 }
 
-/// Stores the share PIN, which is a password for the server.
+/// Stores sensitive credentials (server share PIN and hackrouter.ai API key) in the Keychain.
 private enum Keychain {
-    private static var query: [CFString: Any] {
-        [kSecClass: kSecClassGenericPassword, kSecAttrService: "com.ay2m.voicestudio", kSecAttrAccount: "pin"]
+    static let pinAccount = "pin"
+    static let hackrouterAccount = "hackrouter_api_key"
+
+    private static func query(account: String) -> [CFString: Any] {
+        [kSecClass: kSecClassGenericPassword, kSecAttrService: "com.ay2m.voicestudio", kSecAttrAccount: account]
     }
 
-    static func read() -> String? {
-        var lookup = query
+    static func read(account: String = pinAccount) -> String? {
+        var lookup = query(account: account)
         lookup[kSecReturnData] = true
         var result: CFTypeRef?
         guard SecItemCopyMatching(lookup as CFDictionary, &result) == errSecSuccess,
@@ -322,11 +399,16 @@ private enum Keychain {
         return String(data: data, encoding: .utf8)
     }
 
-    static func write(_ pin: String) {
-        SecItemDelete(query as CFDictionary)
-        var item = query
-        item[kSecValueData] = Data(pin.utf8)
+    static func write(_ value: String, account: String = pinAccount) {
+        let baseQuery = query(account: account)
+        SecItemDelete(baseQuery as CFDictionary)
+        var item = baseQuery
+        item[kSecValueData] = Data(value.utf8)
         item[kSecAttrAccessible] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
         SecItemAdd(item as CFDictionary, nil)
+    }
+
+    static func delete(account: String) {
+        SecItemDelete(query(account: account) as CFDictionary)
     }
 }

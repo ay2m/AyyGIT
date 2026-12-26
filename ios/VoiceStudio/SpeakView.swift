@@ -108,7 +108,7 @@ struct SpeakView: View {
                     if model.backend == .voiceStudio {
                         VStack(alignment: .leading, spacing: 10) {
                             LabeledContent("Speed") {
-                                Text(model.draftSpeed, format: .number.precision(.fractionLength(2))) + Text(verbatim: "×")
+                                Text(verbatim: "\(model.draftSpeed.formatted(.number.precision(.fractionLength(2))))×")
                             }
                             Slider(value: $model.draftSpeed, in: 0.5...2.0, step: 0.05) { Text("Speed") }
                             HStack(spacing: 8) {
@@ -117,8 +117,7 @@ struct SpeakView: View {
                                     Button {
                                         model.draftSpeed = preset
                                     } label: {
-                                        Text(preset, format: .number.precision(.fractionLength(preset == 1.0 || preset == 1.5 ? 1 : 2)))
-                                            + Text(verbatim: "×")
+                                        Text("\(preset, format: .number.precision(.fractionLength(preset == 1.0 || preset == 1.5 ? 1 : 2)))×")
                                     }
                                     .buttonStyle(.bordered)
                                     .controlSize(.small)

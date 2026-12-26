@@ -48,6 +48,17 @@ struct StudioView: View {
                         )
                     }
 
+                    NavigationLink {
+                        HackrouterSettingsView()
+                    } label: {
+                        toolRow(
+                            title: "Hackrouter AI",
+                            subtitle: hackrouterSubtitle,
+                            symbol: "brain",
+                            color: .pink
+                        )
+                    }
+
                     if model.backend == .voiceStudio {
                         NavigationLink {
                             CleanAudioView()
@@ -108,6 +119,19 @@ struct StudioView: View {
             .sheet(isPresented: $showingGallery) { ArchetypeGalleryView() }
             .sheet(isPresented: $showingMerge) { MergeVoicesView() }
         }
+    }
+
+    private var hackrouterSubtitle: String {
+        if model.shouldUseHackrouterForConversation {
+            if let balance = model.hackrouterAccount?.balance {
+                return "\(model.hackrouterModelID) • $\(balance)"
+            }
+            return model.hackrouterModelID
+        }
+        if model.isHackrouterConfigured {
+            return String(localized: "Configured (off for voice chat)")
+        }
+        return String(localized: "Add an API key to power AI voice replies")
     }
 
     private func toolRow(title: LocalizedStringKey, subtitle: LocalizedStringKey, symbol: String, color: Color) -> some View {
@@ -174,6 +198,23 @@ struct ConversationView: View {
                         ForEach(model.voices) { Text($0.name).tag(Optional($0.id)) }
                     }
                 }
+                NavigationLink {
+                    HackrouterSettingsView()
+                } label: {
+                    LabeledContent("AI engine") {
+                        if model.shouldUseHackrouterForConversation {
+                            Text(verbatim: model.hackrouterModelID)
+                                .foregroundStyle(.tint)
+                                .lineLimit(1)
+                        } else if model.backend == .integrated {
+                            Text("Integrated server")
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Text("Set up Hackrouter")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
                 RecordButton(recorder: recorder)
                     .disabled(isProcessing)
                 if isProcessing {
@@ -185,10 +226,12 @@ struct ConversationView: View {
                 }
                 ErrorText(message: errorMessage ?? recorder.errorMessage)
             } footer: {
-                if model.backend == .integrated {
+                if model.shouldUseHackrouterForConversation {
+                    Text("Record a message to transcribe it, generate an AI reply with hackrouter.ai, and speak it back in your chosen voice.")
+                } else if model.backend == .integrated {
                     Text("Record a message to run full speech recognition, AI reply, and voice synthesis.")
                 } else {
-                    Text("Record a message to transcribe it and speak it back in your chosen studio voice.")
+                    Text("Add a hackrouter.ai key for live AI replies, or record to transcribe and speak back in your chosen studio voice.")
                 }
             }
 
@@ -253,7 +296,58 @@ struct ConversationView: View {
         errorMessage = nil
         defer { isProcessing = false }
         do {
-            if client.backend == .integrated {
+            if model.shouldUseHackrouterForConversation {
+                let rawTranscript = try await client.transcribe(audio: audio, language: language)
+                let userText = rawTranscript.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !userText.isEmpty else {
+                    errorMessage = String(localized: "Couldn't hear any speech. Try recording again.")
+                    return
+                }
+                let messages = HackrouterClient.conversationMessages(
+                    history: model.conversationTurns,
+                    newUserText: userText
+                )
+                let systemPrompt = HackrouterClient.systemPrompt(
+                    base: model.hackrouterSystemPrompt,
+                    language: language
+                )
+                let reply = try await model.hackrouterClient.chat(
+                    model: model.hackrouterModelID,
+                    messages: messages,
+                    systemPrompt: systemPrompt
+                )
+
+                var replyAudio: Data?
+                do {
+                    if let voice = selectedVoice {
+                        replyAudio = try await client.generate(
+                            text: reply.text,
+                            voiceID: voice.id,
+                            language: language.rawValue,
+                            options: client.backend == .voiceStudio ? model.currentGenerationOptions : nil
+                        )
+                        if client.backend == .voiceStudio {
+                            model.noteTakeGenerated()
+                        }
+                    } else if client.backend == .integrated {
+                        replyAudio = try await client.synthesizeDefault(text: reply.text, language: language)
+                    }
+                } catch {
+                    // Keep the LLM reply even if speech synthesis fails.
+                    errorMessage = error.localizedDescription
+                }
+
+                let turn = ConversationTurn(
+                    userText: userText,
+                    botText: reply.text,
+                    intent: reply.model,
+                    audio: replyAudio
+                )
+                model.conversationTurns.insert(turn, at: 0)
+                if let replyAudio {
+                    try? model.player.play(replyAudio, id: "conv:\(turn.id.uuidString)")
+                }
+            } else if client.backend == .integrated {
                 let reply = try await client.conversation(audio: audio, language: language)
                 var replyAudio: Data?
                 if let voice = selectedVoice {

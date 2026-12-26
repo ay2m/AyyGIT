@@ -1,109 +1,102 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "Some actions are available only on the computer running the server.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بعض الإجراءات متاحة فقط على الكمبيوتر الذي يشغّل الخادم."
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
           }
         }
       }
     },
-    "": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ""
-          }
-        }
-      }
-    },
-    "%@ (%@)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "%1$@ (%2$@)"
+    "%@ (%@)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$@)"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ (%2$@)"
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@)"
           }
         }
       }
     },
-    "%@ is not supported by this server.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ غير مدعوم على هذا الخادم."
+    "%@ is not supported by this server." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ غير مدعوم على هذا الخادم."
           }
         }
       }
     },
-    "%lld words": {
-      "localizations": {
-        "ar": {
-          "variations": {
-            "plural": {
-              "few": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld كلمات"
+    "%@×" : {
+
+    },
+    "%lld words" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld كلمات"
                 }
               },
-              "many": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld كلمة"
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld كلمة"
                 }
               },
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "كلمة واحدة"
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "كلمة واحدة"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld كلمة"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld كلمة"
                 }
               },
-              "two": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "كلمتان"
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "كلمتان"
                 }
               },
-              "zero": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "0 كلمات"
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "0 كلمات"
                 }
               }
             }
           }
         },
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld word"
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld word"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld words"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld words"
                 }
               }
             }
@@ -111,2540 +104,2668 @@
         }
       }
     },
-    "%lld%%": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld%%"
+    "%lld%%" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
           }
         }
       }
     },
-    "Active": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نشط"
+    "Active" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نشط"
           }
         }
       }
     },
-    "Add": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إضافة"
+    "Add" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة"
           }
         }
       }
     },
-    "Add at least two voices first to blend them together.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف صوتين على الأقل أولاً لدمجهما معاً."
+    "Add a hackrouter.ai key for live AI replies, or record to transcribe and speak back in your chosen studio voice." : {
+
+    },
+    "Add an API key to power AI voice replies" : {
+
+    },
+    "Add at least two voices first to blend them together." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف صوتين على الأقل أولاً لدمجهما معاً."
+          }
+        }
+      }
+    },
+    "Add custom spellings or IPA rules so AyyGit pronounces names your way." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف قواعد نطق مخصصة أو IPA لينطق AyyGit الأسماء بطريقتك."
           }
         }
       }
     },
-    "Add custom spellings or IPA rules so AyyGit pronounces names your way.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف قواعد نطق مخصصة أو IPA لينطق AyyGit الأسماء بطريقتك."
+    "Add rule" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة قاعدة"
           }
         }
       }
+    },
+    "Add your hackrouter.ai API key in Hackrouter settings first." : {
+
     },
-    "Add rule": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إضافة قاعدة"
+    "Address, for example 192.168.1.5" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العنوان، مثل 192.168.1.5"
           }
         }
       }
     },
-    "Address, for example 192.168.1.5": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "العنوان، مثل 192.168.1.5"
+    "Adjust each slider to control how strongly that voice shapes the blended result." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضبط كل شريط تمرير للتحكم في تأثير كل صوت على النتيجة المدمجة."
           }
         }
       }
     },
-    "Adjust each slider to control how strongly that voice shapes the blended result.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اضبط كل شريط تمرير للتحكم في تأثير كل صوت على النتيجة المدمجة."
+    "Age" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العمر"
           }
         }
       }
     },
-    "Age": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "العمر"
+    "AI Conversation" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محادثة الذكاء الاصطناعي"
           }
         }
       }
     },
-    "AI Conversation": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "محادثة الذكاء الاصطناعي"
+    "AI engine" : {
+
+    },
+    "AI voice conversation" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محادثة صوتية بالذكاء الاصطناعي"
           }
         }
       }
     },
-    "AI voice conversation": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "محادثة صوتية بالذكاء الاصطناعي"
+    "AI voice description" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وصف الصوت بالذكاء الاصطناعي"
           }
         }
       }
     },
-    "AI voice description": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وصف الصوت بالذكاء الاصطناعي"
+    "All voices" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل الأصوات"
           }
         }
       }
     },
-    "All voices": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كل الأصوات"
+    "american accent" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أمريكية"
           }
         }
       }
     },
-    "american accent": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أمريكية"
+    "Analyzing description…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تحليل الوصف…"
           }
         }
       }
+    },
+    "API key" : {
+
+    },
+    "API key (hr-…)" : {
+
     },
-    "Analyzing description…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ تحليل الوصف…"
+    "API key pasted." : {
+
+    },
+    "Applied: %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم التطبيق: %@"
           }
         }
       }
     },
-    "Applied: %@": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم التطبيق: %@"
+    "Arabic" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العربية"
           }
         }
       }
     },
-    "Arabic": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "العربية"
+    "Audio & AI tools" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدوات الصوت والذكاء الاصطناعي"
           }
         }
       }
     },
-    "Audio & AI tools": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أدوات الصوت والذكاء الاصطناعي"
+    "Audio effect" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المؤثر الصوتي"
           }
         }
       }
     },
-    "Audio effect": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المؤثر الصوتي"
+    "Audio to inspect" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصوت المراد فحصه"
           }
         }
       }
     },
-    "Audio to inspect": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الصوت المراد فحصه"
+    "australian accent" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أسترالية"
           }
         }
       }
     },
-    "australian accent": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أسترالية"
+    "Auto" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلقائي"
           }
         }
       }
     },
-    "Auto": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تلقائي"
+    "Automatic" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلقائي"
           }
         }
       }
     },
-    "Automatic": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تلقائي"
+    "AyyGit" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AyyGit"
           }
         }
       }
+    },
+    "Balance" : {
+
     },
-    "AyyGit": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AyyGit"
+    "Blend 2 to 5 voices with custom weights" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادمج من 2 إلى 5 أصوات بأوزان مخصصة"
           }
         }
       }
     },
-    "Bright Host": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مذيع مشرق"
+    "Bright Host" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مذيع مشرق"
           }
         }
       }
     },
-    "british accent": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بريطانية"
+    "british accent" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بريطانية"
           }
         }
       }
     },
-    "canadian accent": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كندية"
+    "Browse and preview curated studio voices" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصفّح وعاين أصوات الاستوديو المختارة"
           }
         }
       }
     },
-    "Cancel": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إلغاء"
+    "canadian accent" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كندية"
           }
         }
       }
     },
-    "child": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "طفل"
+    "Cancel" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء"
           }
         }
       }
     },
-    "Choose an audio file": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختيار ملف صوتي"
+    "Check audio clips for AI watermarks" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افحص المقاطع الصوتية بحثاً عن العلامات المائية الذكية"
           }
         }
       }
     },
-    "Choose at least one trait. Saving can take a few minutes the first time.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر صفة واحدة على الأقل. قد يستغرق الحفظ دقائق في المرة الأولى."
+    "child" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طفل"
           }
         }
       }
     },
-    "Clean audio": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تنقية الصوت"
+    "Choose an audio file" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيار ملف صوتي"
           }
         }
       }
     },
-    "Clean audio with AI": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تنقية الصوت بالذكاء الاصطناعي"
+    "Choose at least one trait. Saving can take a few minutes the first time." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر صفة واحدة على الأقل. قد يستغرق الحفظ دقائق في المرة الأولى."
           }
         }
       }
     },
-    "Cleaned result": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "النتيجة المنقّاة"
+    "Clean audio" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنقية الصوت"
           }
         }
       }
     },
-    "Cleaning vocals…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ تنقية الصوت…"
+    "Clean audio with AI" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنقية الصوت بالذكاء الاصطناعي"
           }
         }
       }
     },
-    "Clear": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مسح"
+    "Cleaned result" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النتيجة المنقّاة"
           }
         }
       }
     },
-    "Clear all": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مسح الكل"
+    "Cleaning vocals…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تنقية الصوت…"
           }
         }
       }
     },
-    "Clear all history recordings from your computer?": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مسح جميع تسجيلات السجل من حاسوبك؟"
+    "Clear" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح"
           }
         }
       }
     },
-    "Clipboard doesn't contain a valid server link.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا تحتوي الحافظة على رابط خادم صالح."
+    "Clear all" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح الكل"
           }
         }
       }
     },
-    "Clipboard is empty.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الحافظة فارغة."
+    "Clear all history recordings from your computer?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح جميع تسجيلات السجل من حاسوبك؟"
           }
         }
       }
     },
-    "Cloned": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مستنسخ"
+    "Clipboard doesn't contain a valid server link." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تحتوي الحافظة على رابط خادم صالح."
           }
         }
       }
     },
-    "Confidence": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "درجة الثقة"
+    "Clipboard is empty." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحافظة فارغة."
           }
         }
       }
     },
-    "Connect": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اتصال"
+    "Cloned" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مستنسخ"
           }
         }
       }
     },
-    "Connect to either a VoiceStudio server (:3901) or a VoiceStudio-Integrated server (:8000) on the same Wi-Fi.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اتصل بخادم VoiceStudio (:3901) أو خادم VoiceStudio-Integrated (:8000) على شبكة Wi-Fi نفسها."
+    "Confidence" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "درجة الثقة"
           }
         }
       }
     },
-    "Connecting…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ الاتصال…"
+    "Configured (off for voice chat)" : {
+
+    },
+    "Connect" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصال"
           }
         }
       }
     },
-    "Connection": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الاتصال"
+    "Connect to either a VoiceStudio server (:3901) or a VoiceStudio-Integrated server (:8000) on the same Wi-Fi." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصل بخادم VoiceStudio (:3901) أو خادم VoiceStudio-Integrated (:8000) على شبكة Wi-Fi نفسها."
           }
         }
       }
     },
-    "Control your studio voices, speech, and dictation over Wi-Fi.": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تحكّم بأصوات الاستوديو والنطق والإملاء عبر Wi-Fi."
+    "Connected to hackrouter.ai (balance: $%@)." : {
+
+    },
+    "Connecting…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ الاتصال…"
           }
         }
       }
     },
-    "Conversation": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المحادثة"
+    "Connection" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاتصال"
           }
         }
       }
+    },
+    "Context window" : {
+
     },
-    "Copied": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم النسخ"
+    "Control your studio voices, speech, and dictation over Wi-Fi." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحكّم بأصوات الاستوديو والنطق والإملاء عبر Wi-Fi."
           }
         }
       }
     },
-    "Copy": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نسخ"
+    "Conversation" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المحادثة"
           }
         }
       }
     },
-    "Copy text": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نسخ النص"
+    "Copied" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم النسخ"
           }
         }
       }
     },
-    "Couldn't match traits from that description.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تعذّر استخراج صفات من هذا الوصف."
+    "Copy" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخ"
           }
         }
       }
     },
-    "CPU": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المعالج"
+    "Copy text" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخ النص"
           }
         }
       }
     },
-    "Deep Storyteller": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "راوٍ عميق"
+    "Couldn't hear any speech. Try recording again." : {
+
+    },
+    "Couldn't match traits from that description." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر استخراج صفات من هذا الوصف."
           }
         }
       }
     },
-    "Default voice": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الصوت الافتراضي"
+    "CPU" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المعالج"
           }
         }
       }
     },
-    "Default voice synthesis": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "توليد الصوت الافتراضي"
+    "Customize how names and terms are spoken" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خصّص طريقة نطق الأسماء والمصطلحات"
           }
         }
       }
     },
-    "Delete": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حذف"
+    "Deep Storyteller" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "راوٍ عميق"
           }
         }
       }
     },
-    "Delete %@": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حذف %@"
+    "Default voice" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصوت الافتراضي"
           }
         }
       }
     },
-    "Delete this recording from your computer?": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حذف هذا التسجيل من حاسوبك؟"
+    "Default voice synthesis" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توليد الصوت الافتراضي"
           }
         }
       }
     },
-    "Delete this voice from your computer? This can't be undone.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حذف هذا الصوت من حاسوبك؟ لا يمكن التراجع."
+    "Delete" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف"
           }
         }
       }
     },
-    "Denoise reference": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تقليل الضوضاء في المرجع"
+    "Delete %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف %@"
           }
         }
       }
     },
-    "Describe in your own words": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "صف الصوت بكلماتك"
+    "Delete this recording from your computer?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف هذا التسجيل من حاسوبك؟"
           }
         }
       }
     },
-    "Description (optional)": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الوصف (اختياري)"
+    "Delete this voice from your computer? This can't be undone." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف هذا الصوت من حاسوبك؟ لا يمكن التراجع."
           }
         }
       }
     },
-    "Design a voice": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تصميم صوت"
+    "Denoise reference" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تقليل الضوضاء في المرجع"
           }
         }
       }
     },
-    "Designed": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مصمّم"
+    "Describe in your own words" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صف الصوت بكلماتك"
           }
         }
       }
     },
-    "Detection result": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نتيجة الفحص"
+    "Description (optional)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوصف (اختياري)"
           }
         }
       }
     },
-    "Dictate": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإملاء"
+    "Design a voice" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصميم صوت"
           }
         }
       }
     },
-    "Discard clip": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تجاهل المقطع"
+    "Designed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مصمّم"
           }
         }
       }
     },
-    "Disconnect": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قطع الاتصال"
+    "Detection result" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نتيجة الفحص"
           }
         }
       }
     },
-    "Done": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم"
+    "Dictate" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإملاء"
           }
         }
       }
     },
-    "e.g. warm elderly british narrator": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مثال: راوٍ بريطاني دافئ مسنّ"
+    "Discard clip" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجاهل المقطع"
           }
         }
       }
     },
-    "elderly": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مسنّ"
+    "Disconnect" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قطع الاتصال"
           }
         }
       }
     },
-    "Engine status": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حالة المحرك"
+    "Done" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم"
           }
         }
       }
     },
-    "English": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإنجليزية"
+    "e.g. warm elderly british narrator" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مثال: راوٍ بريطاني دافئ مسنّ"
           }
         }
       }
     },
-    "English accent": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اللكنة الإنجليزية"
+    "elderly" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسنّ"
           }
         }
       }
     },
-    "Example: map “AyyGit” to “Eye Git” as a respelling rule.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مثال: اربط «AyyGit» بـ «Eye Git» كقاعدة تهجئة."
+    "Engine status" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حالة المحرك"
           }
         }
       }
     },
-    "Expressive direction (optional)": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "توجيه التعبير (اختياري)"
+    "English" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإنجليزية"
           }
         }
       }
     },
-    "Featured": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المميّزة"
+    "English accent" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اللكنة الإنجليزية"
           }
         }
       }
     },
-    "female": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أنثى"
+    "Example: map “AyyGit” to “Eye Git” as a respelling rule." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مثال: اربط «AyyGit» بـ «Eye Git» كقاعدة تهجئة."
           }
         }
       }
     },
-    "Fill traits from description": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تعبئة الصفات من الوصف"
+    "Expressive direction (optional)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توجيه التعبير (اختياري)"
           }
         }
       }
     },
-    "Filled address and PIN from share link.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم تعبئة العنوان والرمز السري من رابط المشاركة."
+    "Featured" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المميّزة"
           }
         }
       }
     },
-    "Filled address from clipboard.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم تعبئة العنوان من الحافظة."
+    "female" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنثى"
           }
         }
       }
     },
-    "Filter": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تصفية"
+    "Fill traits from description" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعبئة الصفات من الوصف"
           }
         }
       }
     },
-    "Filter by voice": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تصفية حسب الصوت"
+    "Filled address and PIN from share link." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم تعبئة العنوان والرمز السري من رابط المشاركة."
           }
         }
       }
     },
-    "Filter voices": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تصفية الأصوات"
+    "Filled address from clipboard." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم تعبئة العنوان من الحافظة."
           }
         }
       }
     },
-    "Flush memory": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تفريغ الذاكرة"
+    "Filter" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصفية"
           }
         }
       }
     },
-    "French": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الفرنسية"
+    "Filter by voice" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصفية حسب الصوت"
           }
         }
       }
     },
-    "Gender": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الجنس"
+    "Filter voices" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصفية الأصوات"
           }
         }
       }
     },
-    "Generate": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "توليد"
+    "Flush memory" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفريغ الذاكرة"
           }
         }
       }
     },
-    "Generating…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ التوليد…"
+    "French" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الفرنسية"
           }
         }
       }
     },
-    "Generating… %@": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ التوليد… %@"
+    "Gender" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الجنس"
           }
         }
       }
     },
-    "GPU": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "معالج الرسوميات"
+    "Generate" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توليد"
           }
         }
       }
     },
-    "Great length for voice cloning": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مدة ممتازة لاستنساخ الصوت"
+    "Generating…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ التوليد…"
           }
         }
       }
     },
-    "high pitch": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عالية"
+    "Generating… %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ التوليد… %@"
           }
         }
       }
     },
-    "History": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "السجل"
+    "GPU" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معالج الرسوميات"
           }
         }
       }
     },
-    "Idle": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خامل"
+    "Great length for voice cloning" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مدة ممتازة لاستنساخ الصوت"
           }
         }
       }
+    },
+    "Hackrouter AI" : {
+
+    },
+    "hackrouter.ai returned error %lld." : {
+
     },
-    "indian accent": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هندية"
+    "high pitch" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عالية"
           }
         }
       }
     },
-    "Inspecting audio…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ فحص الصوت…"
+    "History" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السجل"
           }
         }
       }
     },
-    "Integrated (:8000)": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Integrated (:8000)"
+    "Idle" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خامل"
           }
         }
       }
     },
-    "Integrated AI Server": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خادم الذكاء الاصطناعي الموحّد"
+    "indian accent" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هندية"
           }
         }
       }
     },
-    "Integrated stats": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إحصائيات الخادم الموحّد"
+    "Inspecting audio…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ فحص الصوت…"
           }
         }
       }
     },
-    "Keep going — at least 3 seconds needed": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "واصل التسجيل — يلزم 3 ثوانٍ على الأقل"
+    "Integrated (:8000)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Integrated (:8000)"
           }
         }
       }
     },
-    "Language": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اللغة"
+    "Integrated AI Server" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خادم الذكاء الاصطناعي الموحّد"
           }
         }
       }
     },
-    "low pitch": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "منخفضة"
+    "Integrated server" : {
+
+    },
+    "Integrated stats" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إحصائيات الخادم الموحّد"
           }
         }
       }
     },
-    "Maintenance": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الصيانة"
+    "Invalid hackrouter.ai API key. Check your key or create a new one." : {
+
+    },
+    "Keep going — at least 3 seconds needed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "واصل التسجيل — يلزم 3 ثوانٍ على الأقل"
           }
         }
       }
     },
-    "male": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ذكر"
+    "Language" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اللغة"
           }
         }
       }
+    },
+    "Loaded %lld models from hackrouter.ai." : {
+
     },
-    "Merge": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "دمج"
+    "low pitch" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منخفضة"
           }
         }
       }
     },
-    "Merge voices": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "دمج الأصوات"
+    "Maintenance" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصيانة"
           }
         }
       }
     },
-    "Merged": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مدمج"
+    "male" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ذكر"
           }
         }
       }
     },
-    "Merged voice name": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اسم الصوت المدمج"
+    "Merge" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دمج"
           }
         }
       }
     },
-    "Microphone access is off. Turn it on in Settings.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الوصول إلى الميكروفون متوقف. فعّله من الإعدادات."
+    "Merge voices" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دمج الأصوات"
           }
         }
       }
     },
-    "middle-aged": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "متوسط العمر"
+    "Merged" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مدمج"
           }
         }
       }
     },
-    "Mode": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الوضع"
+    "Merged voice name" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسم الصوت المدمج"
           }
         }
       }
     },
-    "Models loaded": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "النماذج محمّلة"
+    "Microphone access is off. Turn it on in Settings." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوصول إلى الميكروفون متوقف. فعّله من الإعدادات."
           }
         }
       }
     },
-    "Models unloaded and memory freed.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم تفريغ النماذج وتحرير الذاكرة."
+    "middle-aged" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوسط العمر"
           }
         }
       }
     },
-    "moderate pitch": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "متوسطة"
+    "Mode" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوضع"
           }
         }
       }
     },
-    "Name": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الاسم"
+    "Model" : {
+
+    },
+    "Models loaded" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النماذج محمّلة"
           }
         }
       }
     },
-    "New rule": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قاعدة جديدة"
+    "Models unloaded and memory freed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم تفريغ النماذج وتحرير الذاكرة."
           }
         }
       }
     },
-    "New voice": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "صوت جديد"
+    "moderate pitch" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوسطة"
           }
         }
       }
+    },
+    "Monthly limit" : {
+
     },
-    "No gallery voices found": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لم يتم العثور على أصوات في المعرض"
+    "Name" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاسم"
           }
         }
       }
     },
-    "No matching recordings": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا توجد تسجيلات مطابقة"
+    "New rule" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قاعدة جديدة"
           }
         }
       }
     },
-    "No pronunciation rules": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا توجد قواعد نطق"
+    "New voice" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صوت جديد"
           }
         }
       }
     },
-    "No voices yet": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا توجد أصوات بعد"
+    "No" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا"
           }
         }
       }
     },
-    "No watermark found": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لم يتم العثور على علامة مائية"
+    "No gallery voices found" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يتم العثور على أصوات في المعرض"
           }
         }
       }
     },
-    "Nothing here yet": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا شيء هنا بعد"
+    "No matching recordings" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد تسجيلات مطابقة"
           }
         }
       }
     },
-    "On your computer, open VoiceStudio and turn on “Share on your network”. Enter the address and PIN it shows. Both devices need the same Wi-Fi.": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "افتح VoiceStudio على حاسوبك وفعّل «المشاركة على الشبكة»، ثم أدخل العنوان والرمز الظاهرين. يجب أن يكون الجهازان على شبكة Wi-Fi نفسها."
+    "No pronunciation rules" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد قواعد نطق"
           }
         }
       }
     },
-    "One of the voice clips couldn't be blended.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تعذّر دمج أحد المقاطع الصوتية."
+    "No voices yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد أصوات بعد"
           }
         }
       }
     },
-    "Paste": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لصق"
+    "No watermark found" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يتم العثور على علامة مائية"
           }
         }
       }
     },
-    "Paste share link": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لصق رابط المشاركة"
+    "Nothing here yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا شيء هنا بعد"
           }
         }
       }
     },
-    "Pause": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إيقاف مؤقت"
+    "On your computer, open VoiceStudio and turn on “Share on your network”. Enter the address and PIN it shows. Both devices need the same Wi-Fi." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح VoiceStudio على حاسوبك وفعّل «المشاركة على الشبكة»، ثم أدخل العنوان والرمز الظاهرين. يجب أن يكون الجهازان على شبكة Wi-Fi نفسها."
           }
         }
       }
     },
-    "PIN": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الرمز السري"
+    "One of the voice clips couldn't be blended." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر دمج أحد المقاطع الصوتية."
           }
         }
       }
     },
-    "Pitch": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "طبقة الصوت"
+    "Open hackrouter.ai" : {
+
+    },
+    "Paste" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لصق"
           }
         }
       }
     },
-    "Play": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تشغيل"
+    "Paste key" : {
+
+    },
+    "Paste share link" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لصق رابط المشاركة"
           }
         }
       }
     },
-    "Play recording": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تشغيل التسجيل"
+    "Pause" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف مؤقت"
           }
         }
       }
     },
-    "Preview": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "معاينة"
+    "PIN" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرمز السري"
           }
         }
       }
     },
-    "Pronunciation (respelling, IPA, or CMU)": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "النطق (تهجئة، IPA، أو CMU)"
+    "Pitch" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طبقة الصوت"
           }
         }
       }
     },
-    "Pronunciation dictionary": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قاموس النطق"
+    "Play" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل"
           }
         }
       }
     },
-    "Pronunciation rules": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قواعد النطق"
+    "Play recording" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل التسجيل"
           }
         }
       }
     },
-    "Quality mode": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وضع الجودة"
+    "Preview" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معاينة"
           }
         }
       }
+    },
+    "Pricing (in / out)" : {
+
     },
-    "Quality steps": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خطوات الجودة"
+    "Pronunciation (respelling, IPA, or CMU)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النطق (تهجئة، IPA، أو CMU)"
           }
         }
       }
     },
-    "Quick presets": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إعدادات سريعة"
+    "Pronunciation dictionary" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قاموس النطق"
           }
         }
       }
     },
-    "RAM": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الذاكرة العشوائية"
+    "Pronunciation rules" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قواعد النطق"
           }
         }
       }
     },
-    "Random": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عشوائي"
+    "Quality mode" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وضع الجودة"
           }
         }
       }
     },
-    "Randomize": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عشوائي"
+    "Quality steps" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خطوات الجودة"
           }
         }
       }
     },
-    "Read a few sentences in a quiet room. 5 to 15 seconds works best.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اقرأ بضع جمل في غرفة هادئة. الأفضل من 5 إلى 15 ثانية."
+    "Quick presets" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعدادات سريعة"
           }
         }
       }
     },
-    "Ready to save": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جاهز للحفظ"
+    "RAM" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الذاكرة العشوائية"
           }
         }
       }
     },
-    "Recent": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الأخيرة"
+    "Random" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عشوائي"
           }
         }
       }
     },
-    "Recent servers": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الخوادم الأخيرة"
+    "Randomize" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عشوائي"
           }
         }
       }
     },
-    "Record": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تسجيل"
+    "Rate limited by hackrouter.ai. Please wait a moment and try again." : {
+
+    },
+    "Rate limited by hackrouter.ai. Try again in %lld seconds." : {
+
+    },
+    "Read a few sentences in a quiet room. 5 to 15 seconds works best." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اقرأ بضع جمل في غرفة هادئة. الأفضل من 5 إلى 15 ثانية."
           }
         }
       }
     },
-    "Record a message to run full speech recognition, AI reply, and voice synthesis.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "سجّل رسالة لتشغيل التعرف على الكلام والرد بالذكاء الاصطناعي والنطق الصوتي."
+    "Ready to save" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جاهز للحفظ"
           }
         }
       }
     },
-    "Record a message to transcribe it and speak it back in your chosen studio voice.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "سجّل رسالة لتحويلها إلى نص ونطقها بصوت الاستوديو الذي تختاره."
+    "Recent" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأخيرة"
           }
         }
       }
     },
-    "Record or import": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تسجيل أو استيراد"
+    "Recent servers" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخوادم الأخيرة"
           }
         }
       }
     },
-    "Recording couldn't start.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تعذّر بدء التسجيل."
+    "Record" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل"
           }
         }
       }
     },
-    "Refresh": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تحديث"
+    "Record a message to run full speech recognition, AI reply, and voice synthesis." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل رسالة لتشغيل التعرف على الكلام والرد بالذكاء الاصطناعي والنطق الصوتي."
           }
         }
       }
     },
-    "Remove": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إزالة"
+    "Record a message to transcribe it and speak it back in your chosen studio voice." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل رسالة لتحويلها إلى نص ونطقها بصوت الاستوديو الذي تختاره."
           }
         }
       }
+    },
+    "Record a message to transcribe it, generate an AI reply with hackrouter.ai, and speak it back in your chosen voice." : {
+
     },
-    "Rename": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إعادة تسمية"
+    "Record or import" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل أو استيراد"
           }
         }
       }
     },
-    "Renaming voices": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إعادة تسمية الأصوات"
+    "Recorded speech is transcribed on your server, answered by hackrouter.ai, and spoken back in your chosen voice." : {
+
+    },
+    "Recording couldn't start." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر بدء التسجيل."
           }
         }
       }
     },
-    "Reply voice": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "صوت الرد"
+    "Refresh" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحديث"
           }
         }
       }
+    },
+    "Refresh model list" : {
+
+    },
+    "Refreshing models…" : {
+
     },
-    "Reset": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إعادة تعيين"
+    "Remove" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة"
           }
         }
       }
     },
-    "Resources": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الموارد"
+    "Remove background noise with AI isolation" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أزل الضوضاء الخلفية بالعزل الذكي"
           }
         }
       }
     },
-    "Respelling": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إعادة التهجئة"
+    "Rename" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة تسمية"
           }
         }
       }
     },
-    "Result": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "النتيجة"
+    "Renaming voices" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة تسمية الأصوات"
           }
         }
       }
     },
-    "Sample rate": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "معدل العينات"
+    "Reply voice" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صوت الرد"
           }
         }
       }
     },
-    "Sample script": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نص تجريبي"
+    "Reset" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة تعيين"
           }
         }
       }
     },
-    "Save": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حفظ"
+    "Reset prompt" : {
+
+    },
+    "Resources" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموارد"
           }
         }
       }
     },
-    "Save to Files": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حفظ في الملفات"
+    "Respelling" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة التهجئة"
           }
         }
       }
     },
-    "Search history": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "البحث في السجل"
+    "Result" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النتيجة"
           }
         }
       }
     },
-    "Search voice gallery": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "البحث في معرض الأصوات"
+    "Sample rate" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معدل العينات"
           }
         }
       }
     },
-    "Search voices": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "البحث في الأصوات"
+    "Sample script" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نص تجريبي"
           }
         }
       }
     },
-    "Seed (optional)": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "البذرة العشوائية (اختياري)"
+    "Save" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ"
           }
         }
       }
     },
-    "Select 2 to 5 voices": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر من 2 إلى 5 أصوات"
+    "Save to Files" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ في الملفات"
           }
         }
       }
     },
-    "Select at least two voices to merge.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر صوتين على الأقل للدمج."
+    "Search history" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البحث في السجل"
           }
         }
       }
     },
-    "Server": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الخادم"
+    "Search voice gallery" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البحث في معرض الأصوات"
           }
         }
       }
     },
-    "Server caches flushed.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم مسح ذاكرة التخزين المؤقت للخادم."
+    "Search voices" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البحث في الأصوات"
           }
         }
       }
     },
-    "Server monitor": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مراقب الخادم"
+    "Seed (optional)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البذرة العشوائية (اختياري)"
           }
         }
       }
     },
-    "Server type": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نوع الخادم"
+    "Select 2 to 5 voices" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر من 2 إلى 5 أصوات"
           }
         }
       }
     },
-    "Share": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مشاركة"
+    "Select at least two voices to merge." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر صوتين على الأقل للدمج."
           }
         }
       }
     },
-    "Soft Whisper": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "همس ناعم"
+    "Server" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخادم"
           }
         }
       }
     },
-    "Source audio": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الصوت الأصلي"
+    "Server caches flushed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم مسح ذاكرة التخزين المؤقت للخادم."
           }
         }
       }
     },
-    "Spanish": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإسبانية"
+    "Server monitor" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراقب الخادم"
           }
         }
       }
     },
-    "Speak": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "النطق"
+    "Server type" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نوع الخادم"
           }
         }
       }
+    },
+    "Set up Hackrouter" : {
+
     },
-    "Speak again": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نطق مجدداً"
+    "Share" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشاركة"
           }
         }
       }
     },
-    "Speak this text": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نطق هذا النص"
+    "Soft Whisper" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "همس ناعم"
           }
         }
       }
     },
-    "Speak with this voice": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "النطق بهذا الصوت"
+    "Some actions are available only on the computer running the server." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعض الإجراءات متاحة فقط على الكمبيوتر الذي يشغّل الخادم."
           }
         }
       }
     },
-    "Speech you generate appears here.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يظهر هنا الكلام الذي تولّده."
+    "Source audio" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصوت الأصلي"
           }
         }
       }
     },
-    "Speed": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "السرعة"
+    "Spanish" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإسبانية"
           }
         }
       }
     },
-    "Star": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تمييز"
+    "Speak" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النطق"
           }
         }
       }
     },
-    "Starred only": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المميّزة فقط"
+    "Speak again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نطق مجدداً"
           }
         }
       }
     },
-    "Stop": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إيقاف"
+    "Speak this text" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نطق هذا النص"
           }
         }
       }
     },
-    "Stop recording": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إيقاف التسجيل"
+    "Speak with this voice" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النطق بهذا الصوت"
           }
         }
       }
     },
-    "Studio": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الاستوديو"
+    "Speech you generate appears here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يظهر هنا الكلام الذي تولّده."
           }
         }
       }
     },
-    "Studio controls": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إعدادات الاستوديو"
+    "Speed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السرعة"
           }
         }
       }
     },
-    "Studio mastering": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "معالجة الاستوديو النهائية"
+    "Star" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمييز"
           }
         }
       }
     },
-    "Style": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الأسلوب"
+    "Starred only" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المميّزة فقط"
           }
         }
       }
     },
-    "Summary": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الملخص"
+    "Stop" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف"
           }
         }
       }
     },
-    "System monitor": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مراقب النظام"
+    "Stop recording" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف التسجيل"
           }
         }
       }
     },
-    "Tap + to record your first voice.": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اضغط + لتسجيل صوتك الأول."
+    "Stored securely in your device Keychain and sent only to api.hackrouter.ai." : {
+
+    },
+    "Studio" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستوديو"
           }
         }
       }
     },
-    "Tap + to record, design, or browse your first voice.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اضغط + لتسجيل أو تصميم أو تصفح صوتك الأول."
+    "Studio controls" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعدادات الاستوديو"
           }
         }
       }
     },
-    "teenager": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مراهق"
+    "Studio mastering" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معالجة الاستوديو النهائية"
           }
         }
       }
     },
-    "Text": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "النص"
+    "Style" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأسلوب"
           }
         }
       }
     },
-    "That address didn't answer like a VoiceStudio server.": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لم يردّ هذا العنوان كخادم VoiceStudio."
+    "Summary" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الملخص"
           }
         }
       }
     },
-    "That address didn't answer like an AyyGit server.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لم يردّ هذا العنوان كخادم AyyGit."
+    "System monitor" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراقب النظام"
           }
         }
       }
     },
-    "That file is too large. Choose a short clip.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الملف كبير جداً. اختر مقطعاً قصيراً."
+    "System prompt" : {
+
+    },
+    "Talk naturally and hear spoken replies" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحدث بشكل طبيعي واستمع إلى الردود الصوتية"
           }
         }
       }
     },
-    "That server address isn't valid.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عنوان الخادم غير صالح."
+    "Tap + to record your first voice." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط + لتسجيل صوتك الأول."
           }
         }
       }
     },
-    "The server returned error %lld.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أعاد الخادم الخطأ %lld."
+    "Tap + to record, design, or browse your first voice." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط + لتسجيل أو تصميم أو تصفح صوتك الأول."
           }
         }
       }
     },
-    "Thinking & speaking…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ التفكير والتحدث…"
+    "teenager" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراهق"
           }
         }
       }
     },
-    "This is my voice, or I have the speaker's permission": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هذا صوتي، أو لديّ إذن صاحبه"
+    "Text" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النص"
           }
         }
       }
     },
-    "Too short. Use at least 3 seconds.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قصير جداً. استخدم 3 ثوانٍ على الأقل."
+    "That address didn't answer like a VoiceStudio server." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يردّ هذا العنوان كخادم VoiceStudio."
           }
         }
       }
     },
-    "Traits": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الصفات"
+    "That address didn't answer like an AyyGit server." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يردّ هذا العنوان كخادم AyyGit."
           }
         }
       }
     },
-    "Transcribe again": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إعادة التحويل إلى نص"
+    "That file is too large. Choose a short clip." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الملف كبير جداً. اختر مقطعاً قصيراً."
           }
         }
       }
     },
-    "Transcribing…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ تحويل الصوت إلى نص…"
+    "That server address isn't valid." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنوان الخادم غير صالح."
           }
         }
       }
+    },
+    "The model returned an empty reply." : {
+
     },
-    "Transcript": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "النص"
+    "The server returned error %lld." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أعاد الخادم الخطأ %lld."
           }
         }
       }
     },
-    "Try clearing your filters.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جرّب مسح عوامل التصفية."
+    "Thinking & speaking…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ التفكير والتحدث…"
           }
         }
       }
     },
-    "Try searching with different keywords or showing all voices.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جرّب البحث بكلمات أخرى أو عرض جميع الأصوات."
+    "This is my voice, or I have the speaker's permission" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا صوتي، أو لديّ إذن صاحبه"
           }
         }
       }
     },
-    "Type": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "النوع"
+    "Too short. Use at least 3 seconds." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قصير جداً. استخدم 3 ثوانٍ على الأقل."
           }
         }
       }
     },
-    "Type what the voice should say": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اكتب ما تريد أن يقوله الصوت"
+    "Traits" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصفات"
           }
         }
       }
     },
-    "Unload models from memory": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تفريغ النماذج من الذاكرة"
+    "Transcribe again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة التحويل إلى نص"
           }
         }
       }
     },
-    "Unstar": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إلغاء التمييز"
+    "Transcribing…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تحويل الصوت إلى نص…"
           }
         }
       }
     },
-    "Usable — 5 to 15 seconds works best": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مقبول — الأفضل من 5 إلى 15 ثانية"
+    "Transcript" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النص"
           }
         }
       }
     },
-    "very high pitch": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عالية جداً"
+    "Try clearing your filters." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جرّب مسح عوامل التصفية."
           }
         }
       }
     },
-    "very low pitch": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "منخفضة جداً"
+    "Try searching with different keywords or showing all voices." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جرّب البحث بكلمات أخرى أو عرض جميع الأصوات."
           }
         }
       }
     },
-    "Vocal cleaner": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "منقّي الصوت"
+    "Type" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النوع"
           }
         }
       }
     },
-    "Vocals cleaned": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تمت تنقية الصوت"
+    "Type what the voice should say" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب ما تريد أن يقوله الصوت"
           }
         }
       }
     },
-    "Voice": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الصوت"
+    "Unexpected response from hackrouter.ai." : {
+
+    },
+    "Unified LLM API for DeepSeek, Kimi, GLM, and Qwen with one key and prepaid balance." : {
+
+    },
+    "Unload models from memory" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفريغ النماذج من الذاكرة"
           }
         }
       }
     },
-    "Voice cloning, synthesis, dictation, vocal cleaning, and AI conversation over Wi-Fi.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استنساخ الأصوات وتوليد الكلام والإملاء وتنقية الصوت والمحادثة الذكية عبر Wi-Fi."
+    "Unstar" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء التمييز"
           }
         }
       }
     },
-    "Voice creation & discovery": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إنشاء الأصوات واستكشافها"
+    "Usable — 5 to 15 seconds works best" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقبول — الأفضل من 5 إلى 15 ثانية"
           }
         }
       }
+    },
+    "Use Hackrouter in AI conversation" : {
+
     },
-    "Voice design": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تصميم الصوت"
+    "Verify key & check balance" : {
+
+    },
+    "Verifying key…" : {
+
+    },
+    "very high pitch" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عالية جداً"
           }
         }
       }
     },
-    "Voice gallery": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "معرض الأصوات"
+    "very low pitch" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منخفضة جداً"
           }
         }
       }
     },
-    "Voices": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الأصوات"
+    "Vocal cleaner" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منقّي الصوت"
           }
         }
       }
     },
-    "VoiceStudio": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VoiceStudio"
+    "Vocals cleaned" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمت تنقية الصوت"
           }
         }
       }
     },
-    "VoiceStudio (:3901)": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VoiceStudio (:3901)"
+    "Voice" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصوت"
           }
         }
       }
     },
-    "VoiceStudio Server": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خادم VoiceStudio"
+    "Voice cloning, synthesis, dictation, vocal cleaning, and AI conversation over Wi-Fi." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استنساخ الأصوات وتوليد الكلام والإملاء وتنقية الصوت والمحادثة الذكية عبر Wi-Fi."
           }
         }
       }
     },
-    "VRAM": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ذاكرة الرسوميات"
+    "Voice creation & discovery" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إنشاء الأصوات واستكشافها"
           }
         }
       }
     },
-    "Warm Narrator": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "راوٍ دافئ"
+    "Voice design" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصميم الصوت"
           }
         }
       }
     },
-    "Watermark detected": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم اكتشاف علامة مائية"
+    "Voice gallery" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معرض الأصوات"
           }
         }
       }
     },
-    "Watermark detection": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كشف العلامة المائية"
+    "Voices" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأصوات"
           }
         }
       }
     },
-    "Watermark inspector": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "فاحص العلامة المائية"
+    "VoiceStudio" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VoiceStudio"
           }
         }
       }
     },
-    "whisper": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "همس"
+    "VoiceStudio (:3901)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VoiceStudio (:3901)"
           }
         }
       }
     },
-    "Word or phrase": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الكلمة أو العبارة"
+    "VoiceStudio Server" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خادم VoiceStudio"
           }
         }
       }
     },
-    "Wrong PIN. Check the PIN shown on your computer.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الرمز السري خاطئ. تحقق من الرمز الظاهر على حاسوبك."
+    "VRAM" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ذاكرة الرسوميات"
           }
         }
       }
     },
-    "You": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أنت"
+    "Warm Narrator" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "راوٍ دافئ"
           }
         }
       }
     },
-    "young adult": {
-      "extractionState": "stale",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "شاب"
+    "Watermark detected" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم اكتشاف علامة مائية"
           }
         }
       }
     },
-    "Your computer": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حاسوبك"
+    "Watermark detection" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كشف العلامة المائية"
           }
         }
       }
     },
-    "Browse and preview curated studio voices": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تصفّح وعاين أصوات الاستوديو المختارة"
+    "Watermark inspector" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فاحص العلامة المائية"
           }
         }
       }
     },
-    "Blend 2 to 5 voices with custom weights": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ادمج من 2 إلى 5 أصوات بأوزان مخصصة"
+    "whisper" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "همس"
           }
         }
       }
     },
-    "Talk naturally and hear spoken replies": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تحدث بشكل طبيعي واستمع إلى الردود الصوتية"
+    "Word or phrase" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكلمة أو العبارة"
           }
         }
       }
     },
-    "Remove background noise with AI isolation": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أزل الضوضاء الخلفية بالعزل الذكي"
+    "Wrong PIN. Check the PIN shown on your computer." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرمز السري خاطئ. تحقق من الرمز الظاهر على حاسوبك."
           }
         }
       }
     },
-    "Customize how names and terms are spoken": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خصّص طريقة نطق الأسماء والمصطلحات"
+    "Yes" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نعم"
           }
         }
       }
     },
-    "Check audio clips for AI watermarks": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "افحص المقاطع الصوتية بحثاً عن العلامات المائية الذكية"
+    "You" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنت"
           }
         }
       }
     },
-    "Yes": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نعم"
+    "young adult" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شاب"
           }
         }
       }
     },
-    "No": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا"
+    "Your computer" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حاسوبك"
           }
         }
       }
+    },
+    "Your hackrouter.ai balance or key limit has been reached." : {
+
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }
